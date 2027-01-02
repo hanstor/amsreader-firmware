@@ -448,7 +448,7 @@ void AmsJsonGenerator::generateConfigurationJson(AmsConfiguration* config, JsonS
 			ui.showPerPhasePower,
 			ui.showPowerFactor,
 			ui.darkMode,
-			ui.showSpotPrice == SPOT_PRICE_SHOWN ? 1 : 0,
+			spotPriceFromStored(ui.showSpotPrice),
 			ui.language
 		);
 	}

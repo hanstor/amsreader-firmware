@@ -208,7 +208,19 @@ void test_spot_price_is_hidden_unless_turned_on(void) {
     TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, readSpotPrice(0));
     TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, readSpotPrice(1));
     TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, readSpotPrice(0xFF));
-    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_SHOWN, readSpotPrice(SPOT_PRICE_SHOWN));
+    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, readSpotPrice(0xA4));
+    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, readSpotPrice(0xA8));
+}
+
+// 0xA5 is what earlier builds stored for both lines, so it must still mean that
+void test_spot_price_choice_is_kept(void) {
+    TEST_ASSERT_EQUAL_UINT8(0xA5, spotPriceToStored(1));
+    for(uint8_t choice = 1; choice <= 3; choice++) {
+        TEST_ASSERT_EQUAL_UINT8(choice, spotPriceFromStored(readSpotPrice(spotPriceToStored(choice))));
+    }
+    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, spotPriceToStored(0));
+    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, spotPriceToStored(4));
+    TEST_ASSERT_EQUAL_UINT8(0, spotPriceFromStored(SPOT_PRICE_HIDDEN));
 }
 
 // A UI config must not reach into the cloud config stored after it
@@ -233,6 +245,7 @@ int main(void) {
     RUN_TEST(test_ssdp_change_is_stored_and_marks_network_changed);
     RUN_TEST(test_network_config_fits_its_area);
     RUN_TEST(test_spot_price_is_hidden_unless_turned_on);
+    RUN_TEST(test_spot_price_choice_is_kept);
     RUN_TEST(test_ui_config_fits_its_area);
     return UNITY_END();
 }

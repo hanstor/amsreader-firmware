@@ -70,6 +70,11 @@ export function withSupport(values, start, resolution) {
     });
 }
 
+// The setting: 0 off, 1 spot price and spot price with support, 2 spot price, 3 with support
+export function spotLines(mode) {
+    return { spot: mode == 1 || mode == 2, support: mode == 1 || mode == 3 };
+}
+
 const FIXED = 0, ADD = 1, PCT = 2, SUBTRACT = 3;
 
 // Same rule as PriceService::timeIsInPeriod()

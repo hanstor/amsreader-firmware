@@ -78,6 +78,10 @@
     "save_failed": "Innstillingane vart ikkje lagra",
     "ui": {
       "x": "Spotpris (berre NO)",
+      "x_spot": "Spot",
+      "x_both": "Spot + straumstønad",
+      "x_support": "Berre straumstønad",
+      "x_off": "Av",
       "own": "Eiga språkfil",
       "own_delete": "Vil du fjerne di eiga språkfil?"
     },

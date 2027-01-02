@@ -598,7 +598,7 @@ void AmsWebServer::sysinfoJson() {
 		ui.showPerPhasePower,
 		ui.showPowerFactor,
 		ui.darkMode,
-		ui.showSpotPrice == SPOT_PRICE_SHOWN ? 1 : 0,
+		spotPriceFromStored(ui.showSpotPrice),
 		ui.language,
 		webConfig.security,
 		webConfig.context,
@@ -1582,7 +1582,7 @@ void AmsWebServer::handleSave() {
 		ui.showPerPhasePower = server.arg(F("uh")).toInt();
 		ui.showPowerFactor = server.arg(F("uf")).toInt();
 		ui.darkMode = server.arg(F("uk")).toInt();
-		ui.showSpotPrice = server.arg(F("ux")).toInt() == 1 ? SPOT_PRICE_SHOWN : SPOT_PRICE_HIDDEN;
+		ui.showSpotPrice = spotPriceToStored(server.arg(F("ux")).toInt());
 		strlcpy(ui.language, server.arg(F("ulang")).c_str(), sizeof(ui.language));
 		config->setUiConfig(ui);
 	}

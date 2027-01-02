@@ -910,8 +910,10 @@
                 <div class="w-1/2">
                     {translations.conf?.ui?.x ?? "SpotPlot (NO only)"}<br/>
                     <select name="ux" bind:value={configuration.u.x} class="in-s">
-                        <option value={0}>{translations.conf?.ui?.disabled ?? "Disabled"}</option>
-                        <option value={1}>{translations.conf?.ui?.enabled ?? "Enabled"}</option>
+                        <option value={2}>{translations.conf?.ui?.x_spot ?? "Spot"}</option>
+                        <option value={1}>{translations.conf?.ui?.x_both ?? "Spot + support"}</option>
+                        <option value={3}>{translations.conf?.ui?.x_support ?? "Support only"}</option>
+                        <option value={0}>{translations.conf?.ui?.x_off ?? "Off"}</option>
                     </select>
                 </div>
                 <div class="w-1/2">

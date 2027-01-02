@@ -1,7 +1,7 @@
 // Run with: node --test ui/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spotArea, spotDays, spotUrl, spotForPoints, fetchSpot, withModifiers, withSupport } from '../src/lib/SpotPrice.js';
+import { spotArea, spotDays, spotUrl, spotForPoints, fetchSpot, withModifiers, withSupport, spotLines } from '../src/lib/SpotPrice.js';
 
 const HOUR = 3600000;
 // A day of prices the way hvakosterstrommen.no returns them
@@ -170,4 +170,12 @@ test('support comes before grid tariff and VAT', () => {
     const start = Date.parse('2027-01-02T15:00:00+01:00');
     const v = withModifiers(withSupport([1.79], start, 60), start, 60, RULES, 1)[0];
     assert.equal(Number(v.toFixed(4)), 1.4005); // (0.89 + 0.2304) * 1.25
+});
+
+test('the setting picks which lines to draw', () => {
+    assert.deepEqual(spotLines(0), { spot: false, support: false });
+    assert.deepEqual(spotLines(1), { spot: true, support: true });
+    assert.deepEqual(spotLines(2), { spot: true, support: false });
+    assert.deepEqual(spotLines(3), { spot: false, support: true });
+    for(const mode of [undefined, null, 4, 255]) assert.deepEqual(spotLines(mode), { spot: false, support: false });
 });

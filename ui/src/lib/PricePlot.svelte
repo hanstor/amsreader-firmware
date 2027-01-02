@@ -1,6 +1,6 @@
 <script>
     import { zeropad, addHours, addMinutes, getPriceSourceName, getPriceSourceUrl, formatCurrency, niceAxis } from './Helpers.js';
-    import { fetchSpot, fetchModifiers, spotForPoints, withModifiers, withSupport } from './SpotPrice.js';
+    import { fetchSpot, fetchModifiers, spotForPoints, withModifiers, withSupport, spotLines } from './SpotPrice.js';
     import BarChart from './BarChart.svelte';
     import { translationsStore } from './TranslationService.js';
     import { onMount } from 'svelte';
@@ -9,6 +9,7 @@
     export let json;
     export let sysinfo;
     export let spot = null; // Price area to draw the spot price for
+    export let spotMode = 1; // Which lines to draw, see spotLines()
     export let spotLabel = "Spot";
     export let supportLabel = "With support";
     export let spotNote = "incl. grid and VAT";
@@ -98,8 +99,9 @@
                 let start = Math.floor(Date.now()/pointMs)*pointMs;
                 let isExport = json.direction == 'export';
                 let prices = spotForPoints(spotPrices, start, json.resolution, values.length);
-                lines.push({ values: prices, label: spotLabel + " " + spot.name, color: dark ? '#f87171' : '#dc2626' });
-                if(!isExport) {
+                let show = spotLines(spotMode);
+                if(show.spot) lines.push({ values: prices, label: spotLabel + " " + spot.name, color: dark ? '#f87171' : '#dc2626' });
+                if(show.support && !isExport) {
                     lines.push({ values: withSupport(prices, start, json.resolution), label: supportLabel, color: dark ? '#2dd4bf' : '#0d9488', dash: '6 3' });
                 }
                 for(const line of lines) {

@@ -230,6 +230,10 @@
       "title": "User interface",
       "v": "Voltage",
       "x": "SpotPlot (NO only)",
+      "x_spot": "Spot",
+      "x_both": "Spot + support",
+      "x_support": "Support only",
+      "x_off": "Off",
       "own": "Own language file",
       "own_delete": "Remove your own language file?"
     },

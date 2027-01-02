@@ -741,7 +741,7 @@ bool AmsConfiguration::getUiConfig(UiConfig& config) {
 	if(hasConfig()) {
 			EEPROM.get(CONFIG_UI_START, config);
 		if(config.showImport > 2) clearUiConfig(config); // Must be wrong
-			if(config.showSpotPrice != SPOT_PRICE_SHOWN) config.showSpotPrice = SPOT_PRICE_HIDDEN;
+			if(spotPriceFromStored(config.showSpotPrice) == 0) config.showSpotPrice = SPOT_PRICE_HIDDEN;
 			return true;
 	} else {
 		clearUiConfig(config);
