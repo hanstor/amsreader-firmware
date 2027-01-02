@@ -1,6 +1,6 @@
 <script>
     import { zeropad, addHours, addMinutes, getPriceSourceName, getPriceSourceUrl, formatCurrency, niceAxis } from './Helpers.js';
-    import { fetchSpot, spotForPoints } from './SpotPrice.js';
+    import { fetchSpot, fetchModifiers, spotForPoints, withModifiers } from './SpotPrice.js';
     import BarChart from './BarChart.svelte';
     import { onMount } from 'svelte';
 
@@ -11,6 +11,7 @@
     export let spotLabel = "Spot";
 
     let spotPrices = [];
+    let modifiers = null;
     $: spotName = spot?.name;
     $: loadSpot(spotName, json);
 
@@ -19,8 +20,11 @@
             spotPrices = [];
             return;
         }
-        let ret = await fetchSpot(name);
-        if(name == spotName) spotPrices = ret;
+        let [ret, rules] = await Promise.all([fetchSpot(name), fetchModifiers()]);
+        if(name == spotName) {
+            modifiers = rules;
+            spotPrices = ret;
+        }
     }
 
     let config = {};
@@ -81,9 +85,11 @@
             }
 
             let line = [];
-            if(spot && spotPrices.length > 0 && json.resolution) {
+            if(spot && modifiers && spotPrices.length > 0 && json.resolution) {
                 let pointMs = json.resolution * 60000;
-                line = spotForPoints(spotPrices, Math.floor(Date.now()/pointMs)*pointMs, json.resolution, values.length, spot.vat)
+                let start = Math.floor(Date.now()/pointMs)*pointMs;
+                line = spotForPoints(spotPrices, start, json.resolution, values.length);
+                line = withModifiers(line, start, json.resolution, modifiers, json.direction == 'export' ? 2 : 1)
                     .map(v => v == null ? null : v*100);
                 for(const v of line) {
                     if(v == null) continue;
@@ -139,7 +145,7 @@
                 points: points,
                 line: line.some(v => v != null) ? {
                     values: line,
-                    label: spotLabel + " " + spot.name + (spot.vat > 1 ? " incl. VAT" : ""),
+                    label: spotLabel + " " + spot.name + " incl. grid and VAT",
                     color: dark ? '#f87171' : '#dc2626',
                     url: getPriceSourceUrl("HKS")
                 } : null,

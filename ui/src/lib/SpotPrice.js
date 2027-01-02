@@ -1,5 +1,6 @@
-// Spot price for the price plot. The browser fetches it directly, and it is only
-// drawn. The prices the device calculates with are not involved.
+// Spot price for the price plot, with the price modifiers from the device applied, so it
+// compares with the bars. The browser does all of it, and it is only drawn. The prices the
+// device calculates with are not involved.
 const EIC = {
     '10YNO-1--------2': 'NO1',
     '10YNO-2--------T': 'NO2',
@@ -11,7 +12,7 @@ const PUBLISHED_HOUR = 13; // Tomorrow's prices, Norwegian time
 
 export function spotArea(code) {
     let name = EIC[code] ?? /^(NO[1-5])S$/.exec(code ?? '')?.[1];
-    return name ? { name: name, vat: name == 'NO4' ? 1 : 1.25 } : null;
+    return name ? { name: name } : null;
 }
 
 function norwegian(now) {
@@ -34,7 +35,7 @@ export function spotUrl(area, day) {
 }
 
 // One value per bar, as the average over the time the bar covers. null where there is no price
-export function spotForPoints(entries, start, resolution, count, vat) {
+export function spotForPoints(entries, start, resolution, count) {
     let ms = resolution * 60000;
     let periods = entries
         .filter(e => typeof e.NOK_per_kWh == 'number')
@@ -50,9 +51,52 @@ export function spotForPoints(entries, start, resolution, count, vat) {
                 covered += overlap;
             }
         }
-        ret.push(covered > 0 ? sum / covered * vat : null);
+        ret.push(covered > 0 ? sum / covered : null);
     }
     return ret;
+}
+
+const FIXED = 0, ADD = 1, PCT = 2, SUBTRACT = 3;
+
+// Same rule as PriceService::timeIsInPeriod()
+function isInPeriod(rule, time) {
+    if(!rule.a.includes(time.weekday) || !rule.h.includes(time.hour)) return false;
+    let date = time.month * 100 + time.day;
+    let from = (rule.s.m || 1) * 100 + (rule.s.d || 1);
+    let to = (rule.e.m || 12) * 100 + (rule.e.d || 31);
+    return from <= to ? date >= from && date <= to : date >= from || date <= to;
+}
+
+// Applies everything in priceconfig.json but the fixed prices, in the same order as
+// PriceService::getPricePoint(). The fixed price is what the spot price stands in for
+export function withModifiers(values, start, resolution, rules, direction) {
+    return values.map((value, i) => {
+        if(value == null) return null;
+        let p = norwegian(start + i * resolution * 60000);
+        let time = {
+            hour: Number(p.hour),
+            day: Number(p.day),
+            month: Number(p.month),
+            weekday: (new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay() + 6) % 7 // Monday is 0
+        };
+        for(const rule of rules) {
+            if(rule.t == FIXED || (rule.d & direction) != direction || !isInPeriod(rule, time)) continue;
+            if(rule.t == ADD) value += rule.v;
+            else if(rule.t == SUBTRACT) value -= rule.v;
+            else if(rule.t == PCT) value += value * rule.v / 100;
+        }
+        return value;
+    });
+}
+
+// null when the modifiers are not available. A line without them would be misleading
+export async function fetchModifiers() {
+    try {
+        const response = await fetch('priceconfig.json', { signal: AbortSignal.timeout(10000) });
+        return response.ok ? (await response.json()).o : null;
+    } catch(e) {
+        return null;
+    }
 }
 
 let cache = {};
