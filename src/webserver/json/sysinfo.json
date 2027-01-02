@@ -46,6 +46,7 @@
         "h": %d,
         "f": %d,
         "k": %d,
+        "x": %d,
         "lang": "%s"
     },
     "security": %d,

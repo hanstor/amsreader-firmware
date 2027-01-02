@@ -1,11 +1,27 @@
 <script>
     import { zeropad, addHours, addMinutes, getPriceSourceName, getPriceSourceUrl, formatCurrency, niceAxis } from './Helpers.js';
+    import { fetchSpot, spotForPoints } from './SpotPrice.js';
     import BarChart from './BarChart.svelte';
     import { onMount } from 'svelte';
 
     export let title;
     export let json;
     export let sysinfo;
+    export let spot = null; // Price area to draw the spot price for
+    export let spotLabel = "Spot";
+
+    let spotPrices = [];
+    $: spotName = spot?.name;
+    $: loadSpot(spotName, json);
+
+    async function loadSpot(name, prices) {
+        if(!name || prices?.currency != 'NOK') {
+            spotPrices = [];
+            return;
+        }
+        let ret = await fetchSpot(name);
+        if(name == spotName) spotPrices = ret;
+    }
 
     let config = {};
     let max;
@@ -64,6 +80,18 @@
                 i++;
             }
 
+            let line = [];
+            if(spot && spotPrices.length > 0 && json.resolution) {
+                let pointMs = json.resolution * 60000;
+                line = spotForPoints(spotPrices, Math.floor(Date.now()/pointMs)*pointMs, json.resolution, values.length, spot.vat)
+                    .map(v => v == null ? null : v*100);
+                for(const v of line) {
+                    if(v == null) continue;
+                    min = Math.min(min, v);
+                    max = Math.max(max, v);
+                }
+            }
+
             let ret = formatCurrency(Math.max(Math.abs(min) / 100.0, Math.abs(max) / 100.0), currency);
             if(ret && ret[1] && ret[1] != currency) {
                 currency = ret[1];
@@ -72,19 +100,21 @@
                 for(i = 0; i < values.length; i++) {
                     values[i] *= 100;
                 }
+                line = line.map(v => v == null ? null : v*100);
             }
 
             let points = [];
             for(i = 0; i < values.length; i++) {
                 val = values[i];
+                let spotTitle = line[i] != null ? ' / ' + spotLabel + ' ' + (line[i] * 0.01).toFixed(2) + ' ' + currency : '';
                 let disp = val * 0.01;
                 let d = Math.abs(val) < 1000 ? 2 : 0;
                 points.push({
                     label: disp >= 0 ? disp.toFixed(d) : '',
-                    title: disp >= 0 ? disp.toFixed(2) + ' ' + currency : '',
+                    title: disp >= 0 ? disp.toFixed(2) + ' ' + currency + spotTitle : '',
                     value: val >= 0 ? Math.abs(val) : 0,
                     label2: disp < 0 ? disp.toFixed(d) : '',
-                    title2: disp < 0 ? disp.toFixed(2) + ' ' + currency : '',
+                    title2: disp < 0 ? disp.toFixed(2) + ' ' + currency + spotTitle : '',
                     value2: val < 0 ? Math.abs(val) : 0,
                     color: dark ? '#5c2da5' : '#7c3aed'
                 });
@@ -107,6 +137,12 @@
                     ticks: xTicks
                 },
                 points: points,
+                line: line.some(v => v != null) ? {
+                    values: line,
+                    label: spotLabel + " " + spot.name + (spot.vat > 1 ? " incl. VAT" : ""),
+                    color: dark ? '#f87171' : '#dc2626',
+                    url: getPriceSourceUrl("HKS")
+                } : null,
                 link: {
                     text: "Provided by: " + getPriceSourceName(json.source),
                     url: getPriceSourceUrl(json.source),

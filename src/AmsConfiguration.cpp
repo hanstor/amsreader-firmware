@@ -741,6 +741,7 @@ bool AmsConfiguration::getUiConfig(UiConfig& config) {
 	if(hasConfig()) {
 			EEPROM.get(CONFIG_UI_START, config);
 		if(config.showImport > 2) clearUiConfig(config); // Must be wrong
+			if(config.showSpotPrice != SPOT_PRICE_SHOWN) config.showSpotPrice = SPOT_PRICE_HIDDEN;
 			return true;
 	} else {
 		clearUiConfig(config);
@@ -777,6 +778,7 @@ void AmsConfiguration::clearUiConfig(UiConfig& config) {
 	config.showPowerFactor = 2;
 	config.darkMode = 2;
 	memset(config.language, 0, 3);
+	config.showSpotPrice = SPOT_PRICE_HIDDEN;
 }
 
 bool AmsConfiguration::isUiLanguageChanged() {
@@ -1133,6 +1135,7 @@ bool AmsConfiguration::relocateConfig103() {
 	ui.showPerPhasePower = 2;
 	ui.showPowerFactor = 2;
 	ui.darkMode = 2;
+	ui.showSpotPrice = SPOT_PRICE_HIDDEN;
 
 	EEPROM.put(CONFIG_UPGRADE_INFO_START, upinfo);
 	EEPROM.put(CONFIG_NETWORK_START, wifi);

@@ -57,6 +57,21 @@
         return (bot - base) < off;
     }
 
+    // One flat step per bar, broken where a value is missing
+    function stepPath(values, x, y, w) {
+        let d = '';
+        let open = false;
+        for(let i = 0; i < values.length; i++) {
+            if(values[i] == null) {
+                open = false;
+                continue;
+            }
+            d += (open ? 'L' : 'M') + x(i) + ' ' + y(values[i]) + 'H' + (x(i) + w);
+            open = true;
+        }
+        return d;
+    }
+
     $: {
         heightAvailable = height-titleHeight;
 	    let innerWidth = width - (config.padding.left + config.padding.right);
@@ -85,7 +100,7 @@
     {#if config.title || config.link}
         <div class="grid grid-cols-2">
             {#if config.title}
-                <div class="text-sm font-bold" bind:clientHeight={titleHeight}>{config.title}</div>
+                <div class="text-sm font-bold" bind:clientHeight={titleHeight}>{config.title}{#if config.line}&nbsp;<a class="font-normal text-xs whitespace-nowrap" style="color: {config.line.color}" href={config.line.url} target="_blank" rel="noreferrer">&#9473; {config.line.label}</a>{/if}</div>
             {/if}
             {#if config.link}
                 <div class="text-xs text-right">
@@ -173,6 +188,9 @@
                     {/if}
                 {/each}
             </g>
+            {#if config.line && barWidth > 0}
+                <path d={stepPath(config.line.values, xScale, yScale, barWidth)} fill="none" stroke={config.line.color} stroke-width="2.5" stroke-opacity="0.75" stroke-linejoin="round" pointer-events="none"/>
+            {/if}
         </svg>
     {/if}
 </div>

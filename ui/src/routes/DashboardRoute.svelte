@@ -5,6 +5,7 @@
     import ReactiveData from '../lib/ReactiveData.svelte';
     import AccountingData from '../lib/AccountingData.svelte';
     import PricePlot from '../lib/PricePlot.svelte';
+    import { spotArea } from '../lib/SpotPrice.js';
     import DayPlot from '../lib/DayPlot.svelte';
     import MonthPlot from '../lib/MonthPlot.svelte';
     import TemperaturePlot from '../lib/TemperaturePlot.svelte';
@@ -168,11 +169,11 @@
     {#if uiVisibility(sysinfo.ui.p, data.p && !Number.isNaN(data.p))}
         {#if importPrices?.importExportPriceDifferent && (data.om || data.e > 0)}
             <div class="cnt gwf">
-                <PricePlot title="{translations.dashboard?.price_import ?? "Price import"}" json={importPrices} sysinfo={sysinfo}/>
+                <PricePlot title="{translations.dashboard?.price_import ?? "Price import"}" json={importPrices} sysinfo={sysinfo} spot={sysinfo.ui.x == 1 ? spotArea(data.pr) : null} spotLabel={translations.dashboard?.spot ?? "Spot"}/>
             </div>
         {:else}
             <div class="cnt gwf">
-                <PricePlot title={translations.dashboard?.price ?? "Price"} json={importPrices} sysinfo={sysinfo}/>
+                <PricePlot title={translations.dashboard?.price ?? "Price"} json={importPrices} sysinfo={sysinfo} spot={sysinfo.ui.x == 1 ? spotArea(data.pr) : null} spotLabel={translations.dashboard?.spot ?? "Spot"}/>
             </div>
         {/if}
     {/if}

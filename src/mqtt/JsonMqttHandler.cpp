@@ -1028,6 +1028,9 @@ void JsonMqttHandler::handleConfigMessage(JsonObject& configObj) {
         if(uiObj.containsKey(F("k"))) {
             newConfig.darkMode = uiObj[F("k")];
         }
+        if(uiObj.containsKey(F("x"))) {
+            newConfig.showSpotPrice = uiObj[F("x")].as<uint8_t>() == 1 ? SPOT_PRICE_SHOWN : SPOT_PRICE_HIDDEN;
+        }
         if(uiObj.containsKey(F("lang"))) {
             strlcpy(newConfig.language, uiObj[F("lang")] | "", sizeof(newConfig.language));
         }

@@ -219,7 +219,8 @@
       "s": "Temperature plot",
       "t": "Peaks",
       "title": "User interface",
-      "v": "Voltage"
+      "v": "Voltage",
+      "x": "Spot price in price plot"
     }
   },
   "consent": {
@@ -238,6 +239,7 @@
     "phase": "Phase power",
     "price": "Future energy price",
     "realtime": "Real time plot",
+    "spot": "Spot",
     "tariffpeak": "Tariff peaks",
     "temperature": "Temperature sensors"
   },

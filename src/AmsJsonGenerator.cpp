@@ -432,7 +432,7 @@ void AmsJsonGenerator::generateConfigurationJson(AmsConfiguration* config, JsonS
 		UiConfig ui;
 		config->getUiConfig(ui);
 
-		EMIT(PSTR(",\"u\":{\"i\":%d,\"e\":%d,\"v\":%d,\"a\":%d,\"r\":%d,\"c\":%d,\"t\":%d,\"p\":%d,\"d\":%d,\"m\":%d,\"s\":%d,\"l\":%d,\"h\":%d,\"f\":%d,\"k\":%d,\"lang\":\"%s\"}"),
+		EMIT(PSTR(",\"u\":{\"i\":%d,\"e\":%d,\"v\":%d,\"a\":%d,\"r\":%d,\"c\":%d,\"t\":%d,\"p\":%d,\"d\":%d,\"m\":%d,\"s\":%d,\"l\":%d,\"h\":%d,\"f\":%d,\"k\":%d,\"x\":%d,\"lang\":\"%s\"}"),
 			ui.showImport,
 			ui.showExport,
 			ui.showVoltage,
@@ -448,6 +448,7 @@ void AmsJsonGenerator::generateConfigurationJson(AmsConfiguration* config, JsonS
 			ui.showPerPhasePower,
 			ui.showPowerFactor,
 			ui.darkMode,
+			ui.showSpotPrice == SPOT_PRICE_SHOWN ? 1 : 0,
 			ui.language
 		);
 	}

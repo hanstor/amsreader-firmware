@@ -191,6 +191,31 @@ void test_network_config_fits_its_area(void) {
     TEST_ASSERT_LESS_OR_EQUAL(CONFIG_METER_START, CONFIG_NETWORK_START + sizeof(NetworkConfig));
 }
 
+static uint8_t readSpotPrice(uint8_t stored) {
+    NetworkConfig network = makeNetworkConfig(true);
+    UiConfig ui = {};
+    ui.showImport = 1;
+    ui.showSpotPrice = stored;
+    EEPROM.put(CONFIG_UI_START, ui);
+    AmsConfiguration configuration = loadConfigurationWith(network);
+    UiConfig read;
+    configuration.getUiConfig(read);
+    return read.showSpotPrice;
+}
+
+// Bytes left by an older layout must not turn the spot price on
+void test_spot_price_is_hidden_unless_turned_on(void) {
+    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, readSpotPrice(0));
+    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, readSpotPrice(1));
+    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_HIDDEN, readSpotPrice(0xFF));
+    TEST_ASSERT_EQUAL_UINT8(SPOT_PRICE_SHOWN, readSpotPrice(SPOT_PRICE_SHOWN));
+}
+
+// A UI config must not reach into the cloud config stored after it
+void test_ui_config_fits_its_area(void) {
+    TEST_ASSERT_LESS_OR_EQUAL(CONFIG_CLOUD_START, CONFIG_UI_START + sizeof(UiConfig));
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_unchanged_network_config_does_not_mark_network_changed);
@@ -207,5 +232,7 @@ int main(void) {
     RUN_TEST(test_ssdp_is_enabled_by_default);
     RUN_TEST(test_ssdp_change_is_stored_and_marks_network_changed);
     RUN_TEST(test_network_config_fits_its_area);
+    RUN_TEST(test_spot_price_is_hidden_unless_turned_on);
+    RUN_TEST(test_ui_config_fits_its_area);
     return UNITY_END();
 }

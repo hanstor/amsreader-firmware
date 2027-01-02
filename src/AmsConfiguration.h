@@ -266,6 +266,11 @@ struct EnergyAccountingConfig {
 	uint8_t hours;
 }; // 21
 
+// The byte was unused in version 104 and holds whatever an older layout left there.
+// Anything but SPOT_PRICE_SHOWN therefore means hidden.
+#define SPOT_PRICE_HIDDEN 0
+#define SPOT_PRICE_SHOWN 0xA5
+
 struct UiConfig {
 	uint8_t showImport;
 	uint8_t showExport;
@@ -283,7 +288,8 @@ struct UiConfig {
 	uint8_t showPowerFactor;
 	uint8_t darkMode;
 	char language[3];
-}; // 15
+	uint8_t showSpotPrice; // SPOT_PRICE_SHOWN or SPOT_PRICE_HIDDEN, appended
+}; // 19
 
 struct UpgradeInformation {
 	char fromVersion[16];
