@@ -381,6 +381,7 @@
     "config": "Configuration",
     "doc": "Documentation",
     "mem": "Free mem",
+    "title": "AMS reader",
     "unofficial": "Unofficial test edition",
     "services": "Services",
     "latest_official": "latest official",
