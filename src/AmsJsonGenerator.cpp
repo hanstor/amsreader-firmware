@@ -400,7 +400,7 @@ void AmsJsonGenerator::generateConfigurationJson(AmsConfiguration* config, JsonS
 		GpioConfig gpioConfig;
 		config->getGpioConfig(gpioConfig);
 
-		EMIT(PSTR(",\"i\":{\"h\":{\"p\":%s,\"u\":%s,\"t\":%s},\"a\":%s,\"l\":{\"p\":%s,\"i\":%s},\"r\":{\"r\":%s,\"g\":%s,\"b\":%s,\"i\":%s},\"d\":{\"d\":%s,\"b\":%d},\"t\":{\"d\":%s,\"a\":%s},\"v\":{\"p\":%s,\"o\":%.2f,\"m\":%.3f,\"d\":{\"v\":%d,\"g\":%d},\"b\":%.1f},\"p\":%d}"),
+		EMIT(PSTR(",\"i\":{\"h\":{\"p\":%s,\"u\":%s,\"t\":%s},\"a\":%s,\"l\":{\"p\":%s,\"i\":%s},\"r\":{\"r\":%s,\"g\":%s,\"b\":%s,\"i\":%s},\"d\":{\"d\":%s,\"b\":%d},\"t\":{\"d\":%s,\"a\":%s},\"v\":{\"p\":%s,\"o\":%.2f,\"m\":%.3f,\"d\":{\"v\":%d,\"g\":%d},\"b\":%.1f},\"p\":%d,\"f\":%d}"),
 			meterConfig.rxPin == 0xff ? "null" : String(meterConfig.rxPin, 10).c_str(),
 			meterConfig.rxPinPullup ? "true" : "false",
 			meterConfig.txPin == 0xff ? "null" : String(meterConfig.txPin, 10).c_str(),
@@ -421,7 +421,8 @@ void AmsJsonGenerator::generateConfigurationJson(AmsConfiguration* config, JsonS
 			gpioConfig.vccResistorVcc,
 			gpioConfig.vccResistorGnd,
 			gpioConfig.vccBootLimit / 10.0,
-			gpioConfig.powersaving
+			gpioConfig.powersaving,
+			gpioConfig.cpuMhz
 		);
 	}
 

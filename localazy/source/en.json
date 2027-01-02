@@ -71,6 +71,9 @@
     },
     "hw": {
       "ap_btn": "AP button",
+      "cpu": "CPU clock",
+      "cpu_default": "default",
+      "cpu_saving": "power saving",
       "han": {
         "pullup": "Pullup",
         "rx": "HAN RX",

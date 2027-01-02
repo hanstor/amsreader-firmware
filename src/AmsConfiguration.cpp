@@ -492,6 +492,7 @@ bool AmsConfiguration::getGpioConfig(GpioConfig& config) {
 	if(configVersion == EEPROM_EXPECTED_VERSION || configVersion == EEPROM_CLEARED_INDICATOR) {
 		EEPROM.get(CONFIG_GPIO_START, config);
 			if(config.powersaving > 4) config.powersaving = 0;
+			if(config.cpuMhz != CPU_MHZ_LOW) config.cpuMhz = CPU_MHZ_HIGH;
 		return true;
 	} else {
 		clearGpio(config);
@@ -571,6 +572,7 @@ void AmsConfiguration::clearGpio(GpioConfig& config, bool all) {
 		config.vccResistorVcc = 0;
 		config.ledBehaviour = LED_BEHAVIOUR_DEFAULT;
 		config.powersaving = 0;
+		config.cpuMhz = CPU_MHZ_HIGH;
 	}
 }
 
@@ -1112,7 +1114,8 @@ bool AmsConfiguration::relocateConfig103() {
 		gpio103.vccResistorVcc,
 		gpio103.ledDisablePin,
 		gpio103.ledBehaviour,
-		0
+		0,
+		CPU_MHZ_HIGH
 	};
 
 	WebConfig web = {web103.security};
@@ -1280,6 +1283,9 @@ void AmsConfiguration::print(Print* debugger)
 		debugger->printf_P(PSTR("LED disable pin:      %i\n"), gpio.ledDisablePin);
 		debugger->printf_P(PSTR("LED behaviour:        %i\n"), gpio.ledBehaviour);
 		debugger->printf_P(PSTR("Power saving:         %i\n"), gpio.powersaving);
+		#if defined(CONFIG_IDF_TARGET_ESP32S2)
+		debugger->printf_P(PSTR("CPU clock:            %i MHz\n"), gpio.cpuMhz);
+		#endif
 		if(gpio.vccMultiplier > 0) {
 			debugger->printf_P(PSTR("Vcc multiplier:       %f\n"), gpio.vccMultiplier / 1000.0);
 		}

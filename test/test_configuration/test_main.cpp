@@ -105,6 +105,49 @@ void test_already_open_access_point_can_still_save_other_fields(void) {
     TEST_ASSERT_EQUAL_STRING("renamed", stored.hostname);
 }
 
+static uint16_t readCpuMhz(uint16_t stored) {
+    GpioConfig gpio = {};
+    gpio.cpuMhz = stored;
+    uint8_t version = EEPROM_EXPECTED_VERSION;
+    EEPROM.put(EEPROM_CONFIG_ADDRESS, version);
+    EEPROM.put(CONFIG_GPIO_START, gpio);
+    AmsConfiguration configuration;
+    GpioConfig read;
+    configuration.getGpioConfig(read);
+    return read.cpuMhz;
+}
+
+// Bytes left by an older layout must not change the clock of an existing device
+void test_cpu_clock_is_high_unless_low_is_stored(void) {
+    TEST_ASSERT_EQUAL_UINT16(CPU_MHZ_HIGH, readCpuMhz(0));
+    TEST_ASSERT_EQUAL_UINT16(CPU_MHZ_HIGH, readCpuMhz(0xFFFF));
+    TEST_ASSERT_EQUAL_UINT16(CPU_MHZ_HIGH, readCpuMhz(240));
+    TEST_ASSERT_EQUAL_UINT16(CPU_MHZ_LOW, readCpuMhz(CPU_MHZ_LOW));
+    TEST_ASSERT_EQUAL_UINT16(CPU_MHZ_HIGH, readCpuMhz(CPU_MHZ_HIGH));
+}
+
+void test_cpu_clock_is_high_by_default(void) {
+    AmsConfiguration configuration;
+    GpioConfig gpio;
+    memset(&gpio, 0xA5, sizeof(gpio));
+    configuration.clearGpio(gpio);
+    TEST_ASSERT_EQUAL_UINT16(CPU_MHZ_HIGH, gpio.cpuMhz);
+}
+
+// setup() clears the pins on every boot for known boards. The chosen clock must survive that
+void test_cpu_clock_is_kept_when_only_pins_are_cleared(void) {
+    AmsConfiguration configuration;
+    GpioConfig gpio = {};
+    gpio.cpuMhz = CPU_MHZ_LOW;
+    configuration.clearGpio(gpio, false);
+    TEST_ASSERT_EQUAL_UINT16(CPU_MHZ_LOW, gpio.cpuMhz);
+}
+
+// A GPIO config must not reach into the price config stored after it
+void test_gpio_config_fits_its_area(void) {
+    TEST_ASSERT_LESS_OR_EQUAL(CONFIG_PRICE_START, CONFIG_GPIO_START + sizeof(GpioConfig));
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_unchanged_network_config_does_not_mark_network_changed);
@@ -113,5 +156,9 @@ int main(void) {
     RUN_TEST(test_access_point_without_psk_is_not_stored);
     RUN_TEST(test_access_point_with_psk_is_stored);
     RUN_TEST(test_already_open_access_point_can_still_save_other_fields);
+    RUN_TEST(test_cpu_clock_is_high_unless_low_is_stored);
+    RUN_TEST(test_cpu_clock_is_high_by_default);
+    RUN_TEST(test_cpu_clock_is_kept_when_only_pins_are_cleared);
+    RUN_TEST(test_gpio_config_fits_its_area);
     return UNITY_END();
 }

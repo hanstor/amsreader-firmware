@@ -1513,6 +1513,15 @@ void AmsWebServer::handleSave() {
 		config->setGpioConfig(*gpioConfig);
 	}
 
+	if(server.hasArg(F("if"))) {
+		uint16_t cpuMhz = server.arg(F("if")).toInt() == CPU_MHZ_LOW ? CPU_MHZ_LOW : CPU_MHZ_HIGH;
+		if(cpuMhz != gpioConfig->cpuMhz) {
+			gpioConfig->cpuMhz = cpuMhz;
+			config->setGpioConfig(*gpioConfig);
+			performRestart = true; // The clock is set during boot
+		}
+	}
+
 	if(server.hasArg(F("iv")) && server.arg(F("iv")) == F("true")) {
 		gpioConfig->vccOffset = server.hasArg(F("ivo")) && !server.arg(F("ivo")).isEmpty() ? lround(server.arg(F("ivo")).toDouble() * 100.0) : 0;
 		gpioConfig->vccMultiplier = server.hasArg(F("ivm")) && !server.arg(F("ivm")).isEmpty() ? lround(server.arg(F("ivm")).toDouble() * 1000.0) : 1000;
@@ -2401,6 +2410,9 @@ void AmsWebServer::configFileDownload() {
 		server.sendContent(buf, snprintf_P(buf, BUF_SIZE_COMMON, PSTR("gpioVccBootLimit %.1f\n"), gpio.vccBootLimit / 10.0));
 		if(gpio.vccPin != 0xFF && gpio.vccResistorGnd != 0) server.sendContent(buf, snprintf_P(buf, BUF_SIZE_COMMON, PSTR("gpioVccResistorGnd %d\n"), gpio.vccResistorGnd));
 		if(gpio.vccPin != 0xFF && gpio.vccResistorVcc != 0) server.sendContent(buf, snprintf_P(buf, BUF_SIZE_COMMON, PSTR("gpioVccResistorVcc %d\n"), gpio.vccResistorVcc));
+		#if defined(CONFIG_IDF_TARGET_ESP32S2)
+		server.sendContent(buf, snprintf_P(buf, BUF_SIZE_COMMON, PSTR("cpuMhz %d\n"), gpio.cpuMhz));
+		#endif
 	}
 
 	if(includeNtp) {

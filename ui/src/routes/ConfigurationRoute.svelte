@@ -989,6 +989,15 @@
                     <option value={3}>{translations.conf?.hw?.powersaving?.[3] ?? "Extreme (Experimental)"}</option>
                 </select>
             {/if}
+            {#if sysinfo.chip == 'esp32s2'}
+            <div class="my-1 w-full">
+                {translations.conf?.hw?.cpu ?? "CPU clock"}
+                <select name="if" bind:value={configuration.i.f} class="in-s">
+                    <option value={160}>160 MHz ({translations.conf?.hw?.cpu_default ?? "default"})</option>
+                    <option value={80}>80 MHz ({translations.conf?.hw?.cpu_saving ?? "power saving"})</option>
+                </select>
+            </div>
+            {/if}
             {#if sysinfo.chip == 'esp8266'}
             <input type="hidden" name="iv" value="true"/>
             <div class="my-1 flex flex-wrap">

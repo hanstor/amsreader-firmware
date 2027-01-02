@@ -434,6 +434,11 @@ void setup() {
 	if(!config.getGpioConfig(gpioConfig)) {
 		config.clearGpio(gpioConfig);
 	}
+	#if defined(CONFIG_IDF_TARGET_ESP32S2)
+	// Done early, so that the rest of the boot draws less current too. Both clocks leave the APB
+	// clock at 80 MHz, so serial ports are not affected
+	if(gpioConfig.cpuMhz == CPU_MHZ_LOW) setCpuFrequencyMhz(CPU_MHZ_LOW);
+	#endif
 	config.getSystemConfig(sysConfig);
 	config.getMeterConfig(meterConfig);
 
@@ -2479,6 +2484,9 @@ void configFileParse() {
 		} else if(strncmp_P(buf, PSTR("gpioVccResistorVcc "), 19) == 0) {
 			if(!lGpio) { config.getGpioConfig(gpio); lGpio = true; };
 			gpio.vccResistorVcc = String(buf+19).toInt();
+		} else if(strncmp_P(buf, PSTR("cpuMhz "), 7) == 0) {
+			if(!lGpio) { config.getGpioConfig(gpio); lGpio = true; };
+			gpio.cpuMhz = String(buf+7).toInt();
 		} else if(strncmp_P(buf, PSTR("domoticzElidx "), 14) == 0) {
 			if(!lDomo) { config.getDomoticzConfig(domo); lDomo = true; };
 			domo.elidx = String(buf+14).toInt();

@@ -174,6 +174,11 @@ struct DebugConfig {
 	uint8_t level;
 }; // 3
 
+// CPU clock on ESP32-S2. The field was unused in version 104 and holds whatever an older
+// layout left there, so anything but CPU_MHZ_LOW means CPU_MHZ_HIGH.
+#define CPU_MHZ_LOW 80
+#define CPU_MHZ_HIGH 160
+
 struct GpioConfig {
 	uint8_t apPin;
 	uint8_t ledPin;
@@ -193,7 +198,8 @@ struct GpioConfig {
 	uint8_t ledDisablePin;
 	uint8_t ledBehaviour;
 	uint8_t powersaving;
-}; // 22
+	uint16_t cpuMhz; // CPU_MHZ_LOW or CPU_MHZ_HIGH, appended
+}; // 26
 
 struct GpioConfig103 {
 	uint8_t hanPin;
