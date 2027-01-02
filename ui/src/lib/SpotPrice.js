@@ -56,6 +56,20 @@ export function spotForPoints(entries, start, resolution, count) {
     return ret;
 }
 
+// Norwegian electricity support (stromstonad), NOK/kWh without VAT, per year. From section 5 in
+// https://lovdata.no/dokument/SF/forskrift/2025-09-08-1791. Add the new year when it is set
+const SUPPORT_THRESHOLD = { 2026: 0.77, 2027: 0.79 };
+const SUPPORT_SHARE = 0.9;
+
+// The spot price less the support, hour by hour. null for a year without a known threshold
+export function withSupport(values, start, resolution) {
+    return values.map((value, i) => {
+        let threshold = SUPPORT_THRESHOLD[norwegian(start + i * resolution * 60000).year];
+        if(value == null || threshold == null) return null;
+        return value - Math.max(0, value - threshold) * SUPPORT_SHARE;
+    });
+}
+
 const FIXED = 0, ADD = 1, PCT = 2, SUBTRACT = 3;
 
 // Same rule as PriceService::timeIsInPeriod()

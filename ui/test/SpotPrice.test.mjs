@@ -1,7 +1,7 @@
 // Run with: node --test ui/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spotArea, spotDays, spotUrl, spotForPoints, fetchSpot, withModifiers } from '../src/lib/SpotPrice.js';
+import { spotArea, spotDays, spotUrl, spotForPoints, fetchSpot, withModifiers, withSupport } from '../src/lib/SpotPrice.js';
 
 const HOUR = 3600000;
 // A day of prices the way hvakosterstrommen.no returns them
@@ -142,4 +142,32 @@ test('uses the rules for the right direction only', () => {
 test('keeps gaps, and moves the hour forward for each point', () => {
     const start = Date.parse('2027-01-04T07:00:00+01:00');
     assert.deepEqual(withModifiers([null, 0.45], start, 60, RULES, 1).map(v => v && Number(v.toFixed(4))), [null, 1.1505]);
+});
+
+function supported(value, time) {
+    let v = withSupport([value], Date.parse(time), 60)[0];
+    return v == null ? v : Number(v.toFixed(4));
+}
+
+test('support covers 90 percent of what is above the threshold', () => {
+    assert.equal(supported(1.79, '2027-01-02T15:00:00+01:00'), 0.89);
+    assert.equal(supported(0.79, '2027-01-02T15:00:00+01:00'), 0.79);
+    assert.equal(supported(0.5, '2027-01-02T15:00:00+01:00'), 0.5);
+    assert.equal(supported(-0.1, '2027-01-02T15:00:00+01:00'), -0.1);
+});
+
+test('uses the threshold for the year in Norway', () => {
+    assert.equal(supported(1.77, '2026-12-31T23:00:00+01:00'), 0.87);
+    assert.equal(supported(1.79, '2026-12-31T23:00:00Z'), 0.89);
+});
+
+test('has no supported price for a year without a known threshold', () => {
+    assert.equal(supported(1, '2028-01-01T00:00:00+01:00'), null);
+    assert.equal(supported(null, '2027-01-02T15:00:00+01:00'), null);
+});
+
+test('support comes before grid tariff and VAT', () => {
+    const start = Date.parse('2027-01-02T15:00:00+01:00');
+    const v = withModifiers(withSupport([1.79], start, 60), start, 60, RULES, 1)[0];
+    assert.equal(Number(v.toFixed(4)), 1.4005); // (0.89 + 0.2304) * 1.25
 });

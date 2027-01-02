@@ -1,6 +1,6 @@
 <script>
     import { zeropad, addHours, addMinutes, getPriceSourceName, getPriceSourceUrl, formatCurrency, niceAxis } from './Helpers.js';
-    import { fetchSpot, fetchModifiers, spotForPoints, withModifiers } from './SpotPrice.js';
+    import { fetchSpot, fetchModifiers, spotForPoints, withModifiers, withSupport } from './SpotPrice.js';
     import BarChart from './BarChart.svelte';
     import { onMount } from 'svelte';
 
@@ -9,6 +9,7 @@
     export let sysinfo;
     export let spot = null; // Price area to draw the spot price for
     export let spotLabel = "Spot";
+    export let supportLabel = "With support";
 
     let spotPrices = [];
     let modifiers = null;
@@ -84,14 +85,22 @@
                 i++;
             }
 
-            let line = [];
+            let lines = [];
             if(spot && modifiers && spotPrices.length > 0 && json.resolution) {
                 let pointMs = json.resolution * 60000;
                 let start = Math.floor(Date.now()/pointMs)*pointMs;
-                line = spotForPoints(spotPrices, start, json.resolution, values.length);
-                line = withModifiers(line, start, json.resolution, modifiers, json.direction == 'export' ? 2 : 1)
-                    .map(v => v == null ? null : v*100);
-                for(const v of line) {
+                let isExport = json.direction == 'export';
+                let prices = spotForPoints(spotPrices, start, json.resolution, values.length);
+                lines.push({ values: prices, label: spotLabel + " " + spot.name, color: dark ? '#f87171' : '#dc2626' });
+                if(!isExport) {
+                    lines.push({ values: withSupport(prices, start, json.resolution), label: supportLabel, color: dark ? '#2dd4bf' : '#0d9488', dash: '6 3' });
+                }
+                for(const line of lines) {
+                    line.values = withModifiers(line.values, start, json.resolution, modifiers, isExport ? 2 : 1)
+                        .map(v => v == null ? null : v*100);
+                }
+                lines = lines.filter(line => line.values.some(v => v != null));
+                for(const v of lines.flatMap(line => line.values)) {
                     if(v == null) continue;
                     min = Math.min(min, v);
                     max = Math.max(max, v);
@@ -106,13 +115,14 @@
                 for(i = 0; i < values.length; i++) {
                     values[i] *= 100;
                 }
-                line = line.map(v => v == null ? null : v*100);
+                for(const line of lines) line.values = line.values.map(v => v == null ? null : v*100);
             }
 
             let points = [];
             for(i = 0; i < values.length; i++) {
                 val = values[i];
-                let spotTitle = line[i] != null ? ' / ' + spotLabel + ' ' + (line[i] * 0.01).toFixed(2) + ' ' + currency : '';
+                let spotTitle = lines.filter(line => line.values[i] != null)
+                    .map(line => ' / ' + line.label + ' ' + (line.values[i] * 0.01).toFixed(2) + ' ' + currency).join('');
                 let disp = val * 0.01;
                 let d = Math.abs(val) < 1000 ? 2 : 0;
                 points.push({
@@ -143,12 +153,9 @@
                     ticks: xTicks
                 },
                 points: points,
-                line: line.some(v => v != null) ? {
-                    values: line,
-                    label: spotLabel + " " + spot.name + " incl. grid and VAT",
-                    color: dark ? '#f87171' : '#dc2626',
-                    url: getPriceSourceUrl("HKS")
-                } : null,
+                lines: lines,
+                linesNote: "incl. grid and VAT",
+                linesUrl: getPriceSourceUrl("HKS"),
                 link: {
                     text: "Provided by: " + getPriceSourceName(json.source),
                     url: getPriceSourceUrl(json.source),

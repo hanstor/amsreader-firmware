@@ -100,7 +100,13 @@
     {#if config.title || config.link}
         <div class="grid grid-cols-2">
             {#if config.title}
-                <div class="text-sm font-bold" bind:clientHeight={titleHeight}>{config.title}{#if config.line}&nbsp;<a class="font-normal text-xs whitespace-nowrap" style="color: {config.line.color}" href={config.line.url} target="_blank" rel="noreferrer">&#9473; {config.line.label}</a>{/if}</div>
+                <div class="text-sm font-bold" bind:clientHeight={titleHeight}>{config.title}{#if config.lines?.length > 0}
+                    <a class="block font-normal text-xs" href={config.linesUrl} target="_blank" rel="noreferrer">
+                        {#each config.lines as line}
+                            <span class="whitespace-nowrap mr-2"><svg style="display: inline; width: 18px; height: 8px; overflow: visible" viewBox="0 0 18 8"><path d="M0 4H18" stroke={line.color} stroke-width="2.5" stroke-dasharray={line.dash}/></svg> {line.label}</span>
+                        {/each}
+                        <span class="whitespace-nowrap">({config.linesNote})</span>
+                    </a>{/if}</div>
             {/if}
             {#if config.link}
                 <div class="text-xs text-right">
@@ -188,8 +194,10 @@
                     {/if}
                 {/each}
             </g>
-            {#if config.line && barWidth > 0}
-                <path d={stepPath(config.line.values, xScale, yScale, barWidth)} fill="none" stroke={config.line.color} stroke-width="2.5" stroke-opacity="0.75" stroke-linejoin="round" pointer-events="none"/>
+            {#if barWidth > 0}
+                {#each config.lines ?? [] as line}
+                    <path d={stepPath(line.values, xScale, yScale, barWidth)} fill="none" stroke={line.color} stroke-width="2.5" stroke-opacity="0.8" stroke-dasharray={line.dash} stroke-linejoin="round" pointer-events="none"/>
+                {/each}
             {/if}
         </svg>
     {/if}

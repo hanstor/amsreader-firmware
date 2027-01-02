@@ -240,6 +240,7 @@
     "price": "Future energy price",
     "realtime": "Real time plot",
     "spot": "Spot",
+    "support": "With support",
     "tariffpeak": "Tariff peaks",
     "temperature": "Temperature sensors"
   },
