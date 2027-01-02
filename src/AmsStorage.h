@@ -12,6 +12,8 @@
 #define FILE_MQTT_CA "/mqtt-ca.pem"
 #define FILE_MQTT_CERT "/mqtt-cert.pem"
 #define FILE_MQTT_KEY "/mqtt-key.pem"
+#define FILE_OWN_LANGUAGE "/translations-own.json" // Served by /translations.json?lang=own
+#define FILE_OWN_LANGUAGE_TMP "/translations-own.tmp"
 
 #define FILE_DAYPLOT "/dayplot.bin"
 #define FILE_MONTHPLOT "/monthplot.bin"

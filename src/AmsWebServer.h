@@ -119,6 +119,8 @@ private:
 	bool uploading = false;
 	File file;
 	bool performRestart = false;
+	uint8_t ownLanguageState = 0;
+	size_t ownLanguageSize = 0;
 	uint8_t firmwareUploadState = 0;
 	int8_t firmwareUploadError = 0;
 	char priceRegion[17]  = {};
@@ -189,6 +191,8 @@ private:
 	void mqttCertDelete();
 	void mqttKeyUpload();
 	void mqttKeyDelete();
+	void ownLanguageUpload();
+	void ownLanguagePost();
 	HTTPUpload& uploadFile(const char* path);
 	void deleteFile(const char* path);
 

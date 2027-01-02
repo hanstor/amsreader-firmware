@@ -10,6 +10,7 @@
     export let spot = null; // Price area to draw the spot price for
     export let spotLabel = "Spot";
     export let supportLabel = "With support";
+    export let spotNote = "incl. grid and VAT";
 
     let spotPrices = [];
     let modifiers = null;
@@ -154,7 +155,7 @@
                 },
                 points: points,
                 lines: lines,
-                linesNote: "incl. grid and VAT",
+                linesNote: spotNote,
                 linesUrl: getPriceSourceUrl("HKS"),
                 link: {
                     text: "Provided by: " + getPriceSourceName(json.source),

@@ -155,6 +155,8 @@ void AmsWebServer::setup(AmsConfiguration* config, GpioConfig* gpioConfig, AmsDa
 	server.on(context + F("/mqtt-cert"), HTTP_POST, std::bind(&AmsWebServer::mqttCertDelete, this), std::bind(&AmsWebServer::mqttCertUpload, this));
 	server.on(context + F("/mqtt-key"), HTTP_POST, std::bind(&AmsWebServer::mqttKeyDelete, this), std::bind(&AmsWebServer::mqttKeyUpload, this));
 
+	server.on(context + F("/own-language"), HTTP_POST, std::bind(&AmsWebServer::ownLanguagePost, this), std::bind(&AmsWebServer::ownLanguageUpload, this));
+
 	server.on(context + F("/configfile"), HTTP_POST, std::bind(&AmsWebServer::configFilePost, this), std::bind(&AmsWebServer::configFileUpload, this));
 	server.on(context + F("/configfile.cfg"), HTTP_GET, std::bind(&AmsWebServer::configFileDownload, this));
 
@@ -2153,6 +2155,61 @@ void AmsWebServer::mqttKeyDelete() {
 		uploading = false;
 		server.send(200);
 	}
+}
+
+#define OWN_LANGUAGE_MAX_SIZE 32768 // MAX_SIZE in OwnLanguage.js
+#define OWN_LANGUAGE_NO_FILE 0
+#define OWN_LANGUAGE_RECEIVING 1
+#define OWN_LANGUAGE_DONE 2
+#define OWN_LANGUAGE_FAILED 3
+
+// Receives to a temporary file, so a failed upload leaves the one in use as it was
+void AmsWebServer::ownLanguageUpload() {
+	HTTPUpload& upload = server.upload();
+	if(upload.status == UPLOAD_FILE_START) {
+		ownLanguageState = OWN_LANGUAGE_FAILED;
+		ownLanguageSize = 0;
+		if(uploading || !checkSecurity(1, false) || !LittleFS.begin())
+			return;
+		file = LittleFS.open(FILE_OWN_LANGUAGE_TMP, "w");
+		if(file) ownLanguageState = OWN_LANGUAGE_RECEIVING;
+	} else if(ownLanguageState != OWN_LANGUAGE_RECEIVING) {
+		if(upload.status == UPLOAD_FILE_ABORTED) ownLanguageState = OWN_LANGUAGE_NO_FILE;
+		return;
+	} else if(upload.status == UPLOAD_FILE_WRITE) {
+		ownLanguageSize += upload.currentSize;
+		if(ownLanguageSize > OWN_LANGUAGE_MAX_SIZE || file.write(upload.buf, upload.currentSize) != upload.currentSize) {
+			file.close();
+			LittleFS.remove(FILE_OWN_LANGUAGE_TMP);
+			ownLanguageState = OWN_LANGUAGE_FAILED;
+		}
+	} else {
+		file.close();
+		bool complete = upload.status == UPLOAD_FILE_END && ownLanguageSize > 0;
+		if(complete && LittleFS.rename(FILE_OWN_LANGUAGE_TMP, FILE_OWN_LANGUAGE)) {
+			ownLanguageState = OWN_LANGUAGE_DONE;
+		} else {
+			LittleFS.remove(FILE_OWN_LANGUAGE_TMP);
+			// The request ends here when the upload is aborted, so the next one must start clean
+			ownLanguageState = upload.status == UPLOAD_FILE_ABORTED ? OWN_LANGUAGE_NO_FILE : OWN_LANGUAGE_FAILED;
+		}
+	}
+}
+
+// Without a file, the one on the device is removed
+void AmsWebServer::ownLanguagePost() {
+	uint8_t state = ownLanguageState;
+	ownLanguageState = OWN_LANGUAGE_NO_FILE;
+	if(!checkSecurity(1))
+		return;
+
+	if(state == OWN_LANGUAGE_NO_FILE) {
+		deleteFile(FILE_OWN_LANGUAGE);
+	} else if(state != OWN_LANGUAGE_DONE) {
+		server.send(500);
+		return;
+	}
+	server.send(200);
 }
 
 void AmsWebServer::deleteFile(const char* path) {

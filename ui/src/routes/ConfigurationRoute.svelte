@@ -2,7 +2,8 @@
     import { getConfiguration, configurationStore } from '../lib/ConfigurationStore'
     import { sysinfoStore, networksStore, dataStore } from '../lib/DataStores.js';
     import fetchWithTimeout from '../lib/fetchWithTimeout';
-    import { translationsStore } from '../lib/TranslationService';
+    import { translationsStore, ownLanguageStore, setOwnLanguage } from '../lib/TranslationService.js';
+    import { countTexts } from '../lib/OwnLanguage.js';
     import { wiki, ipPattern, asciiPattern, asciiPatternExt, charAndNumPattern, meterKeyPattern, numPattern, isBusPowered, wifiPskPattern } from '../lib/Helpers.js';
     import UartSelectOptions from '../lib/UartSelectOptions.svelte';
     import Mask from '../lib/Mask.svelte'
@@ -233,6 +234,23 @@
             languages = (await response.json())
             configuration.u.lang = translations.language.code;
         }
+    }
+
+    let ownLanguageFile;
+    let ownLanguageBusy = false;
+    async function changeOwnLanguage(file) {
+        ownLanguageBusy = true;
+        try {
+            await setOwnLanguage(file);
+        } catch(e) {
+            alert(e.message);
+        }
+        ownLanguageBusy = false;
+        if(ownLanguageFile) ownLanguageFile.value = '';
+    }
+
+    function askDeleteOwnLanguage() {
+        if(confirm(translations.conf?.ui?.own_delete ?? 'Remove your own language file?')) changeOwnLanguage(null);
     }
 
     async function enablePriceFetch() {
@@ -900,9 +918,21 @@
                     {translations.conf?.ui?.lang ?? "Language"}
                     <select name="ulang" class="in-s" bind:value={configuration.u.lang} on:change={languageChanged}>
                         {#each languages as lang}
-                            <option value={lang.code}>{lang.name}</option>
+                            <option value={lang.code}>{lang.code == translations.language?.code ? translations.language.name : lang.name}</option>
                         {/each}
                     </select>
+                </div>
+                <div class="w-1/2">
+                    {translations.conf?.ui?.own ?? "Own language file"}<br/>
+                    <input type="file" accept=".json,application/json" class="hidden" bind:this={ownLanguageFile} on:change={() => ownLanguageFile.files[0] && changeOwnLanguage(ownLanguageFile.files[0])}/>
+                    {#if $ownLanguageStore}
+                    <span class="flex mt-2">
+                        <span class="bd-on">{$ownLanguageStore.language.code}: {countTexts($ownLanguageStore)}</span>
+                        <button type="button" class="bd-off" title={translations.conf?.ui?.own_delete ?? "Remove your own language file?"} disabled={ownLanguageBusy} on:click={askDeleteOwnLanguage}>&#128465;</button>
+                    </span>
+                    {:else}
+                    <button type="button" class="mt-2" disabled={ownLanguageBusy} on:click={() => ownLanguageFile.click()}><Badge color="blue" text={translations.btn?.upload ?? "Upload"}/></button>
+                    {/if}
                 </div>
             </div>
         </div>

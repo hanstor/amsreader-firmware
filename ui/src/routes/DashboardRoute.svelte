@@ -169,11 +169,11 @@
     {#if uiVisibility(sysinfo.ui.p, data.p && !Number.isNaN(data.p))}
         {#if importPrices?.importExportPriceDifferent && (data.om || data.e > 0)}
             <div class="cnt gwf">
-                <PricePlot title="{translations.dashboard?.price_import ?? "Price import"}" json={importPrices} sysinfo={sysinfo} spot={sysinfo.ui.x == 1 ? spotArea(data.pr) : null} spotLabel={translations.dashboard?.spot ?? "Spot"} supportLabel={translations.dashboard?.support ?? "With support"}/>
+                <PricePlot title="{translations.dashboard?.price_import ?? "Price import"}" json={importPrices} sysinfo={sysinfo} spot={sysinfo.ui.x == 1 ? spotArea(data.pr) : null} spotLabel={translations.dashboard?.spot ?? "Spot"} supportLabel={translations.dashboard?.support ?? "With support"} spotNote={translations.dashboard?.spot_note ?? "incl. grid and VAT"}/>
             </div>
         {:else}
             <div class="cnt gwf">
-                <PricePlot title={translations.dashboard?.price ?? "Price"} json={importPrices} sysinfo={sysinfo} spot={sysinfo.ui.x == 1 ? spotArea(data.pr) : null} spotLabel={translations.dashboard?.spot ?? "Spot"} supportLabel={translations.dashboard?.support ?? "With support"}/>
+                <PricePlot title={translations.dashboard?.price ?? "Price"} json={importPrices} sysinfo={sysinfo} spot={sysinfo.ui.x == 1 ? spotArea(data.pr) : null} spotLabel={translations.dashboard?.spot ?? "Spot"} supportLabel={translations.dashboard?.support ?? "With support"} spotNote={translations.dashboard?.spot_note ?? "incl. grid and VAT"}/>
             </div>
         {/if}
     {/if}
