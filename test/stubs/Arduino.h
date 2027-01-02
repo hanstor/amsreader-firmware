@@ -43,11 +43,13 @@ typedef uint8_t byte;
 typedef bool boolean;
 
 inline void delay(unsigned long) {}
+inline unsigned long millis() { return 0; }
 inline void pinMode(uint8_t, uint8_t) {}
 
 class NativeESPClass {
 public:
     uint32_t getChipId() const { return 0x123456; }
+    uint32_t getFreeHeap() const { return 100000; }
 };
 
 inline NativeESPClass ESP;

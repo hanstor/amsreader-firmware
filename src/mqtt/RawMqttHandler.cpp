@@ -23,10 +23,12 @@ bool RawMqttHandler::publish(AmsData* update, AmsData* previousState, EnergyAcco
     } else {
         data = *update;
     }
-        
+
+    Batch batch(this);
     if(data.getPackageTimestamp() > 0) {
         mqtt.publish(topic + "/meter/dlms/timestamp", String(data.getPackageTimestamp()));
     }
+    bool identitySent = false;
     switch(data.getListType()) {
         case 4:
             publishList4(&data, previousState);
@@ -36,10 +38,11 @@ bool RawMqttHandler::publish(AmsData* update, AmsData* previousState, EnergyAcco
             // hour's values (#1119); the List 2 values below are still current.
             if(!data.isCounterStale()) {
                 publishList3(&data, previousState);
+                identitySent = true;
                 loop();
             }
         case 2:
-            publishList2(&data, previousState);
+            publishList2(&data, previousState, identitySent);
             loop();
         case 1:
             publishList1(&data, previousState);
@@ -68,12 +71,13 @@ bool RawMqttHandler::publishList1(AmsData* data, AmsData* meterState) {
     return true;
 }
 
-bool RawMqttHandler::publishList2(AmsData* data, AmsData* meterState) {
-    // Only send data if changed. ID and Type is sent on the 10s interval only if changed
-    if(full || meterState->getMeterId() != data->getMeterId()) {
+bool RawMqttHandler::publishList2(AmsData* data, AmsData* meterState, bool identitySent) {
+    // Only send data if changed. ID and Type is sent on the 10s interval only if changed,
+    // and not when List 3 just sent them
+    if(!identitySent && (full || meterState->getMeterId() != data->getMeterId())) {
         mqtt.publish(topic + "/meter/id", data->getMeterId());
     }
-    if(full || meterState->getMeterModel() != data->getMeterModel()) {
+    if(!identitySent && (full || meterState->getMeterModel() != data->getMeterModel())) {
         mqtt.publish(topic + "/meter/type", data->getMeterModel());
     }
     loop();
@@ -335,6 +339,7 @@ bool RawMqttHandler::publishPrices(PriceService* ps) {
 		sprintf(ts6hr, "%04d-%02d-%02dT%02d:00:00Z", tm.Year+1970, tm.Month, tm.Day, tm.Hour);
 	}
 
+    Batch batch(this);
     mqtt.publish(topic + "/price/resolution", String(ps->getResolutionInMinutes()), true, 0);
     mqtt.loop();
 
@@ -390,6 +395,7 @@ bool RawMqttHandler::publishSystem(HwTools* hw, PriceService* ps, EnergyAccounti
 	if(topic.isEmpty() || !connected())
 		return false;
 
+	Batch batch(this);
 	mqtt.publish(topic + "/id", WiFi.macAddress(), true, 0);
     mqtt.loop();
 	mqtt.publish(topic + "/uptime", String((uint32_t) (millis64()/1000)));

@@ -267,6 +267,18 @@ bool AmsMqttHandler::publishEvent(const char* event, const char* fields) {
 	return ret;
 }
 
+void AmsMqttHandler::beginBatch() {
+	#if defined(ESP32)
+	if(mqttClient != NULL) mqttClient->beginBatch();
+	#endif
+}
+
+void AmsMqttHandler::endBatch() {
+	#if defined(ESP32)
+	if(mqttClient != NULL) mqttClient->endBatch();
+	#endif
+}
+
 bool AmsMqttHandler::isRebootSuggested() {
 	return rebootSuggested;
 }

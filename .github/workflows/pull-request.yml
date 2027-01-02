@@ -82,6 +82,8 @@ jobs:
           pio test -e native_capacity
           pio test -e native_voltage
           pio test -e native_boundedsend
+          pio test -e native_writebatch
+          pio test -e native_rawmqtt
 
   comment:
     needs:

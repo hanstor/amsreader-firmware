@@ -39,7 +39,7 @@ private:
     bool hasExport = false;
 
     bool publishList1(AmsData* data, AmsData* meterState);
-    bool publishList2(AmsData* data, AmsData* meterState);
+    bool publishList2(AmsData* data, AmsData* meterState, bool identitySent);
     bool publishList3(AmsData* data, AmsData* meterState);
     bool publishList4(AmsData* data, AmsData* meterState);
     bool publishRealtime(EnergyAccounting* ea);

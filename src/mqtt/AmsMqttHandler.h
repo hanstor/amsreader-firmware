@@ -138,6 +138,21 @@ protected:
     bool handleCommand(String &topic, String &payload);
     void rebootDevice(uint8_t cause);
 
+    // Messages published while one of these exists are sent together, as few
+    // full segments instead of one each. Only on ESP32 without TLS, otherwise
+    // they are sent one by one. Must not be nested.
+    class Batch {
+    public:
+        Batch(AmsMqttHandler* handler) : handler(handler) { handler->beginBatch(); }
+        ~Batch() { handler->endBatch(); }
+        Batch(const Batch&) = delete;
+        Batch& operator=(const Batch&) = delete;
+    private:
+        AmsMqttHandler* handler;
+    };
+    void beginBatch();
+    void endBatch();
+
 private:
     #if defined(AMS_REMOTE_DEBUG)
     void init(RemoteDebug* debugger, char* buf, AmsFirmwareUpdater* updater) {
