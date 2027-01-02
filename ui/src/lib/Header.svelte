@@ -81,7 +81,7 @@
             <a href="{wiki('')}" target='_blank' rel="noreferrer"><HelpIcon/></a>
           </div>
           {#if sysinfo.upgrading}
-            <div class="flex-none mr-3 mt-1 text-yellow-300">Upgrading to {sysinfo.upgrade.t}, {progress.toFixed(1)}%</div>
+            <div class="flex-none mr-3 mt-1 text-yellow-300">{(translations.header?.upgrading ?? "Upgrading to {0}").replace('{0}', sysinfo.upgrade.t)}, {progress.toFixed(1)}%</div>
           {:else}
           <div class="flex-none mr-3 mt-1 text-yellow-500">
             {translations.header?.unofficial ?? "Unofficial test edition"}

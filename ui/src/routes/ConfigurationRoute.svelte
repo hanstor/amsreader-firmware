@@ -112,7 +112,7 @@
     let isFactoryReset = false;
     let isFactoryResetComplete = false;
     async function factoryReset() {
-        if(confirm("Factory reset?")) {
+        if(confirm(translations.conf?.reset_confirm ?? "Factory reset?")) {
             isFactoryReset = true;
             const data = new URLSearchParams();
             data.append("perform", "true");
@@ -172,7 +172,7 @@
     }
 
     const askReboot = function() {
-      if(confirm('Reboot?')) {
+      if(confirm(translations.status?.device?.reboot_confirm ?? "Reboot?")) {
         sysinfoStore.update(s => {
             s.booting = true;
             return s;
@@ -182,7 +182,7 @@
     }
 
     async function askDeleteCa() {
-        if(confirm('Are you sure you want to delete CA?')) {
+        if(confirm(translations.conf?.mqtt?.delete_ca ?? "Are you sure you want to delete CA?")) {
             const response = await fetch('mqtt-ca', {
                 method: 'POST'
             });
@@ -195,7 +195,7 @@
     }
 
     async function askDeleteCert() {
-        if(confirm('Are you sure you want to delete cert?')) {
+        if(confirm(translations.conf?.mqtt?.delete_crt ?? "Are you sure you want to delete cert?")) {
             const response = await fetch('mqtt-cert', {
                 method: 'POST'
             });
@@ -208,7 +208,7 @@
     }
 
     async function askDeleteKey() {
-        if(confirm('Are you sure you want to delete key?')) {
+        if(confirm(translations.conf?.mqtt?.delete_key ?? "Are you sure you want to delete key?")) {
             const response = await fetch('mqtt-key', {
                 method: 'POST'
             });
@@ -268,7 +268,7 @@
             let data = await response.json();
             window.open("https://www.amsleser.cloud/device/" + data.seed);
         } else {
-            alert("Not able to bind to cloud");
+            alert(translations.conf?.cloud?.bind_failed ?? "Not able to bind to cloud");
         }
     }
 
@@ -571,14 +571,14 @@
             {#if configuration.n.c == 1 || configuration.n.c == 2}
                 <div class="my-1">
                     {translations.conf?.connection?.ssid ?? "SSID"}
-                    <label class="float-right mr-3"><input type="checkbox" value="true" bind:checked={manual} class="rounded mb-1"/> manual</label>
+                    <label class="float-right mr-3"><input type="checkbox" value="true" bind:checked={manual} class="rounded mb-1"/> {translations.conf?.connection?.manual ?? "manual"}</label>
                     <br/>
                     {#if manual}
                         <input name="ws" bind:value={configuration.w.s} type="text" class="in-s" pattern={asciiPatternExt} required={configuration.n.c == 1 || configuration.n.c == 2}/>
                     {:else}
                         <select name="ws" bind:value={configuration.w.s} class="in-s" required={configuration.n.c == 1 || configuration.n.c == 2}>
                             {#if networks?.c == -1}
-                                <option value="" selected disabled>Scanning...</option>
+                                <option value="" selected disabled>{translations.conf?.connection?.scanning ?? "Scanning..."}</option>
                             {/if}
                             {#if networks?.n}
                                 {#each networks?.n as network}
@@ -838,17 +838,17 @@
                     <label><input type="checkbox" name="ce" value="true" bind:checked={configuration.c.e} class="rounded mb-1"/> {translations.conf?.cloud?.ams ?? "AMS reader cloud"}</label>
                     {#if configuration.c.e}
                         <div class="ml-6">
-                            <label for="cp">Protocol</label>
+                            <label for="cp">{translations.conf?.cloud?.protocol ?? "Protocol"}</label>
                             <select name="cp" bind:value={configuration.c.p} class="in-s">
                                 {#if configuration.c.p == 0}
-                                <option value={0} title="No longer recommended">UDP</option>
+                                <option value={0} title={translations.conf?.cloud?.not_recommended ?? "No longer recommended"}>UDP</option>
                                 {/if}
                                 <option value={1}>TCP</option>
                                 <option value={2}>HTTP</option>
                             </select>
                         </div>
                         {#if cloudenabled}
-                            <button type="button" on:click={cloudBind} class="text-blue-500 ml-6">Connect device to my cloud account</button>
+                            <button type="button" on:click={cloudBind} class="text-blue-500 ml-6">{translations.conf?.cloud?.bind ?? "Connect device to my cloud account"}</button>
                         {/if}
                     {/if}
                 </div>
@@ -1023,7 +1023,7 @@
             </div>
             {/if}
             {#if isBusPowered(sysinfo.board)}
-                Power saving:
+                {translations.conf?.connection?.ps?.title ?? "Power saving"}:
                 <select name="ip" bind:value={configuration.i.p} class="in-s">
                     <option value={0}>{translations.conf?.hw?.powersaving?.[0] ?? "Normal"}</option>
                     <option value={3}>{translations.conf?.hw?.powersaving?.[3] ?? "Extreme (Experimental)"}</option>

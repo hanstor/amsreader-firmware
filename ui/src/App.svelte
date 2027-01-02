@@ -95,9 +95,9 @@
 
   {#if sysinfo.booting}
     {#if sysinfo.trying}
-      <Mask active=true message="Device is booting, please wait. Trying to reach it on {sysinfo.trying}"/>
+      <Mask active=true message={(translations.header?.boot_wait ?? "Device is booting, please wait") + ". " + (translations.header?.boot_trying ?? "Trying to reach it on {0}").replace("{0}", sysinfo.trying)}/>
     {:else}
-      <Mask active=true message="Device is booting, please wait"/>
+      <Mask active=true message={translations.header?.boot_wait ?? "Device is booting, please wait"}/>
     {/if}
   {/if}
 </div>

@@ -147,14 +147,14 @@
             {#if connectionMode == 1 || connectionMode == 2}
                 <div class="my-3">
                     {translations.conf?.connection?.ssid ?? "SSID"}
-                    <label class="float-right mr-3"><input type="checkbox" value="true" bind:checked={manual} class="rounded mb-1"/> manual</label>
+                    <label class="float-right mr-3"><input type="checkbox" value="true" bind:checked={manual} class="rounded mb-1"/> {translations.conf?.connection?.manual ?? "manual"}</label>
                     <br/>
                     {#if manual}
                         <input name="ss" bind:value={ssid} on:input={resetWifiTest} type="text" pattern={asciiPatternExt} class="in-s" required={connectionMode == 1 || connectionMode == 2}/>
                     {:else}
                         <select name="ss" bind:value={ssid} on:change={resetWifiTest} class="in-s" required={connectionMode == 1 || connectionMode == 2}>
                             {#if networks?.c == -1}
-                                <option value="" selected disabled>Scanning...</option>
+                                <option value="" selected disabled>{translations.conf?.connection?.scanning ?? "Scanning..."}</option>
                             {/if}
                             {#if networks?.n}
                                 {#each networks?.n as network}

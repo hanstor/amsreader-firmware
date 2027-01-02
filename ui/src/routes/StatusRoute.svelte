@@ -134,7 +134,7 @@
     }
 
     const askReboot = function() {
-      if(confirm((translations.device?.reboot_confirm ?? "Reboot?"))) {
+      if(confirm((translations.status?.device?.reboot_confirm ?? "Reboot?"))) {
         sysinfoStore.update(s => {
             s.booting = true;
             return s;
@@ -294,12 +294,12 @@
         <a href="{wiki('statusinformation-screen')}" target="_blank" class="float-right">&#9432;</a>
         {#if sysinfo.fwconsent === 1}
             <div class="my-2">
-                Channel: 
+                {translations.status?.firmware?.channel ?? "Channel"}: 
                 <select class="in-s w-full" bind:value={sysinfo.upgrade.c} on:change={changeFirmwareChannel}>
-                    <option value={0}>Stable</option>
-                    <option value={1}>Early</option>
-                    <option value={2}>Release Candidate</option>
-                    <option value={3} disabled>Snapshot</option>
+                    <option value={0}>{translations.status?.firmware?.stable ?? "Stable"}</option>
+                    <option value={1}>{translations.status?.firmware?.early ?? "Early"}</option>
+                    <option value={2}>{translations.status?.firmware?.rc ?? "Release Candidate"}</option>
+                    <option value={3} disabled>{translations.status?.firmware?.snapshot ?? "Snapshot"}</option>
                 </select>
             </div>
         {/if}
@@ -332,7 +332,7 @@
         {/if}
         {#if (sysinfo.security == 0 || data.a) && isBusPowered(sysinfo.board) }
             <div class="bd-red">
-                {upgradeWarningText(boardtype(sysinfo.chip, sysinfo.board))}
+                {upgradeWarningText(boardtype(sysinfo.chip, sysinfo.board), translations.status?.firmware?.power_warning)}
             </div>
         {/if}
         {#if sysinfo.security == 0 || data.a}

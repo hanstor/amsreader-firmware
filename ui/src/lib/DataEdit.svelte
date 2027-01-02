@@ -35,7 +35,7 @@
     }
 
     async function reset() {
-        if(confirm("Clear all data?")) {
+        if(confirm(translations.dashboard?.clear_confirm ?? "Clear all data?")) {
             for(let key in data) {
                 if(key.startsWith("i") || key.startsWith("e")) data[key] = 0.0;
             }
@@ -90,7 +90,7 @@
         {/if}
         <div class="grid grid-cols-2 mt-3">
             <div>
-                <button type="button" on:click={reset} class="btn-red">Clear all</button>
+                <button type="button" on:click={reset} class="btn-red">{translations.dashboard?.clear ?? "Clear all"}</button>
             </div>
             <div class="text-right">
                 <button type="submit" class="btn-pri">{translations.btn?.save ?? "Save"}</button>

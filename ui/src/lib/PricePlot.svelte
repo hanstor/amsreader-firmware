@@ -2,6 +2,7 @@
     import { zeropad, addHours, addMinutes, getPriceSourceName, getPriceSourceUrl, formatCurrency, niceAxis } from './Helpers.js';
     import { fetchSpot, fetchModifiers, spotForPoints, withModifiers, withSupport } from './SpotPrice.js';
     import BarChart from './BarChart.svelte';
+    import { translationsStore } from './TranslationService.js';
     import { onMount } from 'svelte';
 
     export let title;
@@ -11,6 +12,11 @@
     export let spotLabel = "Spot";
     export let supportLabel = "With support";
     export let spotNote = "incl. grid and VAT";
+
+    let translations = {};
+    translationsStore.subscribe(update => {
+      translations = update;
+    });
 
     let spotPrices = [];
     let modifiers = null;
@@ -158,7 +164,7 @@
                 linesNote: spotNote,
                 linesUrl: getPriceSourceUrl("HKS"),
                 link: {
-                    text: "Provided by: " + getPriceSourceName(json.source),
+                    text: (translations.dashboard?.provided_by ?? "Provided by") + ": " + (json.source == "FIX" ? (translations.dashboard?.fixed_price ?? "Fixed price") : getPriceSourceName(json.source)),
                     url: getPriceSourceUrl(json.source),
                     target: '_blank'
                 }

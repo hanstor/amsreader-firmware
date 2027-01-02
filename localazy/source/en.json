@@ -23,7 +23,11 @@
     "btn_reset": "Factory reset",
     "cloud": {
       "ams": "AMS reader cloud",
-      "title": "Cloud connections"
+      "title": "Cloud connections",
+      "bind_failed": "Not able to bind to cloud",
+      "protocol": "Protocol",
+      "not_recommended": "No longer recommended",
+      "bind": "Connect device to my cloud account"
     },
     "common": {
       "export": "Export",
@@ -45,7 +49,9 @@
       "ssid": "SSID",
       "tick_11b": "Allow 802.11b legacy rates",
       "title": "Connection",
-      "wifi": "Connect to Wi-Fi"
+      "wifi": "Connect to Wi-Fi",
+      "manual": "manual",
+      "scanning": "Scanning..."
     },
     "debug": {
       "danger": "Debug can cause sudden reboots. Do not leave on!",
@@ -167,7 +173,10 @@
       "title_crt": "Click here to upload certificate",
       "title_key": "Click here to upload private key",
       "update": "Update method",
-      "user": "Username"
+      "user": "Username",
+      "delete_ca": "Are you sure you want to delete CA?",
+      "delete_crt": "Are you sure you want to delete cert?",
+      "delete_key": "Are you sure you want to delete key?"
     },
     "network": {
       "dhcp": "DHCP",
@@ -223,7 +232,8 @@
       "x": "SpotPlot (NO only)",
       "own": "Own language file",
       "own_delete": "Remove your own language file?"
-    }
+    },
+    "reset_confirm": "Factory reset?"
   },
   "consent": {
     "mask_saving": "Saving preferences",
@@ -245,7 +255,13 @@
     "support": "With support",
     "spot_note": "incl. grid and VAT",
     "tariffpeak": "Tariff peaks",
-    "temperature": "Temperature sensors"
+    "temperature": "Temperature sensors",
+    "tariff1": "Tariff 1",
+    "tariff2": "Tariff 2",
+    "clear_confirm": "Clear all data?",
+    "clear": "Clear all",
+    "provided_by": "Provided by",
+    "fixed_price": "Fixed price"
   },
   "errors": {
     "han": {
@@ -389,7 +405,10 @@
     "price": "Price service",
     "status": "Device information",
     "upgrade": "Do you want to upgrade this device to {0}?",
-    "uptime": "Up"
+    "uptime": "Up",
+    "upgrading": "Upgrading to {0}",
+    "boot_wait": "Device is booting, please wait",
+    "boot_trying": "Trying to reach it on {0}"
   },
   "language": {
     "code": "en",
@@ -466,7 +485,13 @@
       "installed": "Installed version",
       "latest": "Latest version",
       "no_one_click": "You have disabled one-click firmware upgrade, link to self-upgrade is disabled",
-      "title": "Firmware"
+      "title": "Firmware",
+      "power_warning": "WARNING: {0} must be connected to an external power supply during firmware upgrade. Failure to do so may cause power-down during upload resulting in non-functioning unit.",
+      "channel": "Channel",
+      "stable": "Stable",
+      "early": "Early",
+      "rc": "Release Candidate",
+      "snapshot": "Snapshot"
     },
     "mask": {
       "config": "Uploading configuration, please wait",

@@ -64,9 +64,9 @@
                 <div>{data.mt ? metertype(data.mt) : '-'}</div>
                 <div class="text-right">{it[0]} {it[1]}</div>
                 {#if data?.ict1 > 0 || data?.ict2 > 0}
-                    <div class="text-xs text-gray-500">Tariff 1</div>
+                    <div class="text-xs text-gray-500">{translations.dashboard?.tariff1 ?? "Tariff 1"}</div>
                     <div class="text-right text-xs text-gray-500">{it1[0]} {it1[1]}</div>
-                    <div class="text-xs text-gray-500">Tariff 2</div>
+                    <div class="text-xs text-gray-500">{translations.dashboard?.tariff2 ?? "Tariff 2"}</div>
                     <div class="text-right text-xs text-gray-500">{it2[0]} {it2[1]}</div>
                 {/if}
             </div>
@@ -81,9 +81,9 @@
                 <div></div>
                 <div class="text-right">{et[0]} {et[1]}</div>
                 {#if data?.ect1 > 0 || data?.ect2 > 0}
-                    <div class="text-xs text-gray-500">Tariff 1</div>
+                    <div class="text-xs text-gray-500">{translations.dashboard?.tariff1 ?? "Tariff 1"}</div>
                     <div class="text-right text-xs text-gray-500">{et1[0]} {et1[1]}</div>
-                    <div class="text-xs text-gray-500">Tariff 2</div>
+                    <div class="text-xs text-gray-500">{translations.dashboard?.tariff2 ?? "Tariff 2"}</div>
                     <div class="text-right text-xs text-gray-500">{et2[0]} {et2[1]}</div>
                 {/if}
             </div>
