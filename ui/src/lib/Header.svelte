@@ -1,6 +1,6 @@
 <script>
     import { sysinfoStore } from './DataStores.js';
-    import { upgrade, upgradeWarningText } from './UpgradeHelper';
+    import { editionName, officialUrl } from './Edition.js';
     import { boardtype, isBusPowered, wiki, bcol } from './Helpers.js';
     import { translationsStore } from "./TranslationService.js";
     import FavIco from './../assets/favicon.svg';
@@ -14,18 +14,6 @@
     export let basepath = "/";
     export let data = {};
     let sysinfo = {};
-
-    function askUpgrade() {
-        if(confirm((translations.header?.upgrade ?? "Upgrade to {0}?").replace('{0}',sysinfo.upgrade.n))) {
-            upgrade(sysinfo.upgrade.n);
-            sysinfoStore.update(s => {
-              s.upgrade.t = sysinfo.upgrade.n;
-              s.upgrade.p = 0;
-              s.upgrading = true;
-              return s;
-            });
-        }
-    }
 
     let progress;
     sysinfoStore.subscribe(update => {
@@ -45,7 +33,7 @@
 <nav class="hdr">
       <div class="flex flex-wrap space-x-4 text-sm text-gray-300">
         <div class="flex text-lg text-gray-100 p-2">
-          <a href={basepath}>AMS reader <span>{sysinfo.version}</span></a>
+          <a href={basepath}>AMS reader <span title={sysinfo.version}>{editionName(sysinfo.version)}</span></a>
         </div>
         <div class="flex-none my-auto p-2 flex space-x-4">
           <div class="flex-none my-auto"><Uptime epoch={data.u}/></div>
@@ -93,13 +81,10 @@
           </div>
           {#if sysinfo.upgrading}
             <div class="flex-none mr-3 mt-1 text-yellow-300">Upgrading to {sysinfo.upgrade.t}, {progress.toFixed(1)}%</div>
-          {:else if sysinfo.fwconsent === 1 && sysinfo.upgrade.n}
-          <div class="flex-none mr-3 text-yellow-500" title={(translations.header?.new_version ?? "New version") + ': ' + sysinfo.upgrade.n}>
-            {#if sysinfo.security == 0 || data.a}
-            <button on:click={askUpgrade} class="flex"><span class="mt-1">{translations.header?.new_version ?? "New version"}: {sysinfo.upgrade.n}</span></button>
-            {:else}
-            <span>{translations.header?.new_version ?? "New version"}: {sysinfo.upgrade.n}</span>
-            {/if}
+          {:else}
+          <div class="flex-none mr-3 mt-1 text-yellow-500">
+            {translations.header?.unofficial ?? "Unofficial test edition"}
+            (<a class="underline" href={officialUrl(sysinfo.upgrade.n)} target="_blank" rel="noreferrer">{translations.header?.latest_official ?? "latest official"}{sysinfo.upgrade.n ? ': ' + sysinfo.upgrade.n : ''}</a>)
           </div>
           {/if}
         </div> 

@@ -1,4 +1,5 @@
 <script>
+    import { EDITION } from '../lib/Edition.js';
     import { metertype, boardtype, isBusPowered, getBaseChip, wiki } from '../lib/Helpers.js';
     import { getSysinfo, sysinfoStore, dataStore } from '../lib/DataStores.js';
     import { upgrade, upgradeWarningText } from '../lib/UpgradeHelper';
@@ -303,7 +304,7 @@
             </div>
         {/if}
         <div class="my-2">
-            {translations.status?.firmware?.installed ?? "Installed"}: {sysinfo.version}
+            {translations.status?.firmware?.installed ?? "Installed"}: {sysinfo.version} ({EDITION})
         </div>
         {#if sysinfo.upgrade.t && sysinfo.upgrade.t != sysinfo.version && sysinfo.upgrade.e != 0 && sysinfo.upgrade.e != 123}
             <div class="my-2">
