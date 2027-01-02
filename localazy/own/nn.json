@@ -1,0 +1,327 @@
+{
+  "language": {
+    "code": "nn"
+  },
+  "common": {
+    "now": "No"
+  },
+  "conf": {
+    "common": {
+      "import": "Import"
+    },
+    "connection": {
+      "psk_max": "Høgst 63 teikn",
+      "ap": "Eige tilgangspunkt",
+      "ps": {
+        "title": "Straumsparing"
+      },
+      "title": "Tilkopling",
+      "tick_11b": "Tillat gamle 802.11b-fartar",
+      "manual": "skriv inn sjølv",
+      "scanning": "Søkjer …"
+    },
+    "general": {
+      "security": {
+        "password": "Passord",
+        "username": "Brukarnamn",
+        "title": "Tryggleik"
+      }
+    },
+    "hw": {
+      "cpu": "Klokkefart",
+      "cpu_default": "standard",
+      "cpu_saving": "straumsparing",
+      "ap_btn": "AP-knapp",
+      "led": {
+        "behaviour": {
+          "title": "LED-åtferd"
+        },
+        "disable": "GPIO for LED av"
+      },
+      "temp_analog": "Analog temp.",
+      "vcc": {
+        "offset": "Vcc-justering"
+      }
+    },
+    "mqtt": {
+      "allowdestructive": "Tillat kommandoar som slettar data",
+      "interval": "Intervall",
+      "keepalive": "Keep-alive",
+      "no_ca": "Ingen CA er lasta opp: identiteten til tenaren blir ikkje kontrollert",
+      "realtime": "Sanntid",
+      "timeout": "Tidsgrense",
+      "update": "Oppdatering",
+      "server": "Tenar",
+      "btn_crt_upload": "Last opp sertifikat",
+      "crt_ok": "Sertifikat OK",
+      "domoticz": {
+        "cidx": "Straum-IDX",
+        "eidx": "Elektrisitet-IDX",
+        "vidx": "Spenning-IDX"
+      },
+      "ha": {
+        "discovery": "Prefiks for discovery-topic",
+        "tag": "Namnetagg"
+      },
+      "id": "Klient-ID",
+      "title_ca": "Klikk her for å laste opp CA",
+      "title_crt": "Klikk her for å laste opp sertifikat",
+      "title_key": "Klikk her for å laste opp privat nøkkel",
+      "delete_ca": "Er du sikker på at du vil slette CA?",
+      "delete_crt": "Er du sikker på at du vil slette sertifikatet?",
+      "delete_key": "Er du sikker på at du vil slette nøkkelen?"
+    },
+    "network": {
+      "mask": "Nettmaske",
+      "tick_ssdp": "aktiver SSDP"
+    },
+    "save_failed": "Innstillingane vart ikkje lagra",
+    "ui": {
+      "x": "Spotpris (berre NO)",
+      "own": "Eiga språkfil",
+      "own_delete": "Vil du fjerne di eiga språkfil?"
+    },
+    "price": {
+      "enabled": "Aktiver prishenting frå ekstern tenar",
+      "api_key_placeholder": "API-nøkkel for ENTSO-E, valfri, sjå dokumentasjonen",
+      "conf": "Pristillegg",
+      "title": "Priskonfigurasjon"
+    },
+    "btn_reset": "Nullstill alt",
+    "mask": {
+      "reset": "Nullstiller eininga",
+      "reset_done": "Eininga er nullstilt og står no som eige tilgangspunkt (AP)",
+      "loading": "Lastar konfigurasjonen",
+      "saving": "Lagrar konfigurasjonen"
+    },
+    "cloud": {
+      "ams": "AMS-lesar-sky",
+      "bind_failed": "Klarte ikkje knyte eininga til skya",
+      "protocol": "Protokoll",
+      "not_recommended": "Ikkje lenger tilrådd",
+      "bind": "Knyt eininga til skykontoen min"
+    },
+    "debug": {
+      "title": "Feilsøking",
+      "enable": "Aktiver feilsøking",
+      "danger": "Feilsøking kan gje brå omstartar. Slå av når ho ikkje er i bruk!",
+      "telnet_danger": "Telnet er utrygt og bør vere av når det ikkje er i bruk"
+    },
+    "meter": {
+      "comm": {
+        "passive": "Passiv (push)"
+      }
+    },
+    "reset_confirm": "Vil du nullstille alt? Alle innstillingar og all historikk blir sletta."
+  },
+  "dashboard": {
+    "edit_data": "Rediger data",
+    "spot": "Spot",
+    "support": "Med straumstønad",
+    "spot_note": "med nettleige og mva",
+    "phase": "Faseeffekt",
+    "tariff1": "Tariff 1",
+    "tariff2": "Tariff 2",
+    "clear_confirm": "Vil du slette alle data?",
+    "clear": "Slett alt",
+    "provided_by": "Kjelde",
+    "fixed_price": "Fastpris"
+  },
+  "errors": {
+    "han": {
+      "-54": "Dekryptering feila og kunne ikkje stadfestast, sjekk krypteringsnøkkelen",
+      "89": "Ukjende data motteke frå målaren",
+      "-1": "Klarte ikkje tolke data",
+      "-2": "Ufullstendige data motteke",
+      "-3": "Grenseflagg for payload manglar",
+      "-4": "Feil kontrollsum i header",
+      "-41": "Feil rammelengd",
+      "-5": "Feil kontrollsum i footer",
+      "-53": "Feil krypteringsnøkkel",
+      "-9": "Ukjende data motteke, sjekk målarkonfigurasjonen",
+      "90": "Ingen HAN-data motteke siste 30 s",
+      "91": "Brot på seriellinja",
+      "92": "Seriellbufferen er full",
+      "93": "Overflyt i seriell FIFO",
+      "94": "Feil i seriell ramme",
+      "95": "Paritetsfeil på seriellinja",
+      "96": "RX-feil",
+      "98": "Feil i koden, må feilsøkjast",
+      "99": "Automatisk gjenkjenning feila"
+    },
+    "http": {
+      "400": "Ugyldig førespurnad",
+      "401": "Ikkje innlogga",
+      "403": "Ikkje tilgang",
+      "404": "Ikkje funne",
+      "408": "Tidsavbrot",
+      "429": "For mange førespurnader",
+      "500": "Tenarfeil",
+      "502": "Feil i mellomliggjande tenar",
+      "503": "Tenesta er ikkje tilgjengeleg",
+      "504": "Tidsavbrot i mellomliggjande tenar",
+      "-7": "Ikkje ein HTTP-tenar",
+      "-1": "Klarte ikkje kople til",
+      "-10": "Feil ved skriving av datastraum",
+      "-2": "Klarte ikkje sende headerar",
+      "255": "Klarte ikkje starte oppgraderinga"
+    },
+    "upgrade": {
+      "1": "Klarte ikkje hente versjonsinformasjon frå tenaren",
+      "2": "Klarte ikkje laste ned ein del av fastvara",
+      "3": "Klarte ikkje slette fastvarepartisjonen",
+      "4": "Klarte ikkje skrive fastvara til partisjonen",
+      "5": "Klarte ikkje lese fastvara for kontroll",
+      "6": "Kontrollen av fastvara feila, feil kontrollsum",
+      "7": "Klarte ikkje ta i bruk den nye fastvara",
+      "8": "Fastvara er for stor for denne eininga",
+      "9": "Opplastinga vart avbroten",
+      "64": "For mange omstartar",
+      "250": "Ny fastvare er teken i bruk"
+    },
+    "wifi": {
+      "1": "Fann ikkje SSID",
+      "4": "Tilkopling feila",
+      "5": "Mista sambandet",
+      "6": "Fråkopla",
+      "99": "Tidsavbrot"
+    },
+    "price": {
+      "425": "Tenaren seier det er for tidleg",
+      "500": "Intern tenarfeil",
+      "-3": "Ugyldige data, tagg manglar",
+      "-53": "Feil krypteringsnøkkel",
+      "400": "Ukjende data i førespurnaden",
+      "401": "Ikkje tilgang, sjekk API-nøkkelen",
+      "403": "Ikkje tilgang, sjekk API-nøkkelen",
+      "404": "Fann ikkje prisen",
+      "429": "For mange førespurnader til API-et"
+    },
+    "mqtt": {
+      "-1": "For liten buffer",
+      "-11": "Klarte ikkje abonnere",
+      "-12": "For mange svar på abonnement (suback)",
+      "-13": "Mista sambandet",
+      "-2": "Lengdefeltet er for stort (varnum)",
+      "-4": "Tidsavbrot i nettverket",
+      "-7": "Meldinga er for lang",
+      "-8": "Meldingslengda stemmer ikkje",
+      "-9": "Pakke manglar eller er feil"
+    }
+  },
+  "setup": {
+    "forcesave": "Lagre likevel",
+    "testconn": "Testar tilkoplinga",
+    "testfail": "Tilkoplinga feila",
+    "testok": "Tilkoplinga er i orden",
+    "mask": "Lagrar konfigurasjonen på eininga"
+  },
+  "status": {
+    "services": {
+      "cloud": "Sky",
+      "han": "Målar",
+      "mqtt": "MQTT",
+      "mqtt_c": "MQTT (eigen)",
+      "none": "Ingen tenester er sette opp",
+      "ntp": "NTP",
+      "price": "Pristeneste",
+      "state": {
+        "0": "Deaktivert",
+        "1": "OK",
+        "2": "Koplar til",
+        "3": "Feil"
+      },
+      "title": "Tenester",
+      "zc": "ZmartCharge"
+    },
+    "backup": {
+      "is": "Pris-API",
+      "secrets": "Ta med løyndomar",
+      "secrets_desc": "(SSID, PSK, passord og token)",
+      "title": "Tryggleikskopi og gjenoppretting",
+      "btn_select_file": "Vel fil..."
+    },
+    "device": {
+      "btn_consents": "Oppdater løyve",
+      "last_boot": "Siste omstart",
+      "reboot_confirm": "Er du sikker på at du vil starte eininga på nytt?"
+    },
+    "firmware": {
+      "title": "Fastvare",
+      "btn_select_file": "Vel fastvarefil for oppgradering",
+      "failed": "Førre oppgradering frå {0} til {1} feila",
+      "no_one_click": "Du har slått av oppgradering med eitt klikk, så lenkja til sjølvoppgradering er borte",
+      "power_warning": "ÅTVARING: {0} må vere kopla til ekstern straum når du oppgraderer fastvara. Elles kan eininga miste straumen undervegs og slutte å verke.",
+      "channel": "Kanal",
+      "stable": "Stabil",
+      "early": "Tidleg",
+      "rc": "Utgåvekandidat",
+      "snapshot": "Utviklarutgåve",
+      "installed": "Installert utgåve",
+      "latest": "Siste utgåve",
+      "install": "Installer denne utgåva"
+    },
+    "mask": {
+      "config": "Lastar opp konfigurasjonen, vent …",
+      "firmware": "Lastar opp fastvara, vent …"
+    }
+  },
+  "consent": {
+    "mask_saving": "Lagrar vala dine",
+    "one_click": "Aktivere oppgradering med eitt klikk? (inneber datainnsamling)",
+    "title": "Løyve vi treng"
+  },
+  "esp32": {
+    "reason": {
+      "1": "Straum kopla til (Vbat)",
+      "3": "Omstart frå programvara",
+      "4": "Omstart frå vakthund (WDT)",
+      "6": "Omstart frå SLC",
+      "7": "Omstart frå vakthund, timergruppe 0",
+      "8": "Omstart frå vakthund, timergruppe 1",
+      "9": "Omstart frå RTC-vakthund",
+      "10": "CPU-omstart frå inntrengingstest",
+      "11": "CPU-omstart frå timergruppe",
+      "12": "CPU-omstart frå programvara",
+      "13": "CPU-omstart frå RTC-vakthund",
+      "14": "CPU-omstart frå PRO-CPU",
+      "15": "Underspenning (brownout)",
+      "16": "Omstart frå RTC"
+    }
+  },
+  "esp8266": {
+    "reason": {
+      "1": "Omstart frå vakthund (WDT)",
+      "2": "Omstart etter programfeil",
+      "3": "Omstart frå mjuk vakthund (WDT)",
+      "4": "Omstart frå programvara",
+      "6": "Ekstern omstart"
+    }
+  },
+  "header": {
+    "config": "Konfigurasjon",
+    "mem": "Ledig minne",
+    "upgrade": "Vil du oppgradere til {0}?",
+    "uptime": "Oppetid",
+    "unofficial": "Uoffisiell testutgåve",
+    "latest_official": "siste offisielle",
+    "services": "Tenester",
+    "title": "AMS-lesar",
+    "upgrading": "Oppgraderer til {0}",
+    "boot_wait": "Eininga startar, vent litt",
+    "boot_trying": "Prøver å nå henne på {0}",
+    "new_version": "Ny utgåve"
+  },
+  "realtime": {
+    "last_mo": "Siste mnd",
+    "last_month": "Siste månad"
+  },
+  "reactive": {
+    "instant_in": "Inn no",
+    "instant_out": "Ut no"
+  },
+  "upload": {
+    "desc": "Vel ei eigna fil og klikk «Last opp»",
+    "mask": "Lastar opp fila, vent …"
+  }
+}
