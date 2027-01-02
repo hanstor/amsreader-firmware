@@ -18,7 +18,8 @@ extern "C" {
 }
 #endif
 
-// Echo requests per probe, one second apart. A single reply is enough.
+// Most echo requests per probe, one second apart. A single reply is enough, and
+// on ESP32 it ends the probe. The ESP8266 SDK cannot stop one, so it sends them all.
 #define GATEWAY_PING_COUNT 3
 
 class GatewayPing {
@@ -35,6 +36,7 @@ private:
     volatile uint32_t replies = 0;
     #if defined(ESP32)
     esp_ping_handle_t session = NULL;
+    static void onReply(esp_ping_handle_t hdl, void* args);
     static void onEnd(esp_ping_handle_t hdl, void* args);
     #elif defined(ESP8266)
     struct ping_option option;

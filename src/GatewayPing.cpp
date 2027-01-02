@@ -22,6 +22,7 @@ bool GatewayPing::start(IPAddress target) {
 
     esp_ping_callbacks_t callbacks = {};
     callbacks.cb_args = this;
+    callbacks.on_ping_success = onReply;
     callbacks.on_ping_end = onEnd;
 
     if(esp_ping_new_session(&config, &callbacks, &session) != ESP_OK) {
@@ -57,6 +58,10 @@ bool GatewayPing::finished(bool& replied) {
 }
 
 #if defined(ESP32)
+void GatewayPing::onReply(esp_ping_handle_t hdl, void* args) {
+    esp_ping_stop(hdl); // onEnd still follows
+}
+
 void GatewayPing::onEnd(esp_ping_handle_t hdl, void* args) {
     GatewayPing* self = (GatewayPing*) args;
     uint32_t received = 0;
