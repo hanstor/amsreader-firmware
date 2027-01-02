@@ -1375,6 +1375,7 @@ void AmsWebServer::handleSave() {
 			}
 			network.ipv6 = server.hasArg(F("nx")) && server.arg(F("nx")) == F("true");
 			network.mdns = server.hasArg(F("nd")) && server.arg(F("nd")) == F("true");
+			network.ssdp = server.hasArg(F("nu")) && server.arg(F("nu")) == F("true") ? SSDP_ENABLED : SSDP_DISABLED;
 			config->setNetworkConfig(network);
 		} 
 
@@ -2298,6 +2299,7 @@ void AmsWebServer::configFileDownload() {
 			if(strlen(network.dns2) > 0) server.sendContent(buf, snprintf_P(buf, BUF_SIZE_COMMON, PSTR("dns2 %s\n"), network.dns2));
 		}
 		server.sendContent(buf, snprintf_P(buf, BUF_SIZE_COMMON, PSTR("mdns %d\n"), network.mdns ? 1 : 0));
+		server.sendContent(buf, snprintf_P(buf, BUF_SIZE_COMMON, PSTR("ssdp %d\n"), network.ssdp == SSDP_DISABLED ? 0 : 1));
 		server.sendContent(buf, snprintf_P(buf, BUF_SIZE_COMMON, PSTR("use11b %d\n"), network.use11b ? 1 : 0));
 	}
 	

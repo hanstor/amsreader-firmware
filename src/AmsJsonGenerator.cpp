@@ -318,7 +318,7 @@ void AmsJsonGenerator::generateConfigurationJson(AmsConfiguration* config, JsonS
 		);
 
 		// Network
-		EMIT(PSTR(",\"n\":{\"c\":%d,\"m\":\"%s\",\"i\":\"%s\",\"s\":\"%s\",\"g\":\"%s\",\"d1\":\"%s\",\"d2\":\"%s\",\"d\":%s,\"n1\":\"%s\",\"x\":%s}"),
+		EMIT(PSTR(",\"n\":{\"c\":%d,\"m\":\"%s\",\"i\":\"%s\",\"s\":\"%s\",\"g\":\"%s\",\"d1\":\"%s\",\"d2\":\"%s\",\"d\":%s,\"n1\":\"%s\",\"x\":%s,\"u\":%s}"),
 			networkConfig.mode,
 			strlen(networkConfig.ip) > 0 ? "static" : "dhcp",
 			networkConfig.ip,
@@ -328,7 +328,8 @@ void AmsJsonGenerator::generateConfigurationJson(AmsConfiguration* config, JsonS
 			networkConfig.dns2,
 			networkConfig.mdns ? "true" : "false",
 			ntpConfig.server,
-			networkConfig.ipv6 ? "true" : "false"
+			networkConfig.ipv6 ? "true" : "false",
+			networkConfig.ssdp == SSDP_DISABLED ? "false" : "true"
 		);
 	}
 

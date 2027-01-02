@@ -67,6 +67,7 @@ bool AmsConfiguration::getNetworkConfig(NetworkConfig& config) {
 	if(hasConfig()) {
 			EEPROM.get(CONFIG_NETWORK_START, config);
 			if(config.sleep > 2) config.sleep = 1;
+			if(config.ssdp != SSDP_DISABLED) config.ssdp = SSDP_ENABLED;
 		return true;
 	} else {
 		clearNetworkConfig(config);
@@ -78,6 +79,7 @@ bool AmsConfiguration::setNetworkConfig(NetworkConfig& config) {
 	NetworkConfig existing;
 	if(config.sleep > 2) config.sleep = 1;
 	if(config.mode < 1 || config.mode > 4) config.mode = 1;
+	if(config.ssdp != SSDP_DISABLED) config.ssdp = SSDP_ENABLED;
 	bool hasExisting = getNetworkConfig(existing);
 	// Never store a new access point config without a usable WPA2 passphrase: the AP would be
 	// open, and the web interface does not ask for a login in AP mode. A config that is
@@ -97,6 +99,7 @@ bool AmsConfiguration::setNetworkConfig(NetworkConfig& config) {
 		}
 		networkChanged |= strcmp(config.hostname, existing.hostname) != 0;
 		networkChanged |= config.mdns != existing.mdns;
+		networkChanged |= config.ssdp != existing.ssdp;
 		networkChanged |= config.power != existing.power;
 		networkChanged |= config.sleep != existing.sleep;
 		networkChanged |= config.use11b != existing.use11b;
@@ -138,6 +141,7 @@ void AmsConfiguration::clearNetworkConfig(NetworkConfig& config) {
 	config.sleep = 0xFF;
 	config.use11b = 1;
 	config.ipv6 = false;
+	config.ssdp = SSDP_ENABLED;
 }
 
 void AmsConfiguration::clearNetworkConfigIp(NetworkConfig& config) {
@@ -1095,6 +1099,7 @@ bool AmsConfiguration::relocateConfig103() {
 	#endif
 	wifi.mode = 1; // 1 == WiFi client
 	wifi.ipv6 = false;
+	wifi.ssdp = SSDP_ENABLED;
 
 	GpioConfig gpio = {
 		gpio103.apPin,
@@ -1204,6 +1209,7 @@ void AmsConfiguration::print(Print* debugger)
 		debugger->printf_P(PSTR("Hostname:             '%s'\n"), network.hostname);
 		debugger->printf_P(PSTR("IPv6:                 '%s'\n"), network.ipv6 ? "Yes" : "No");
 		debugger->printf_P(PSTR("mDNS:                 '%s'\n"), network.mdns ? "Yes" : "No");
+		debugger->printf_P(PSTR("SSDP:                 '%s'\n"), network.ssdp == SSDP_DISABLED ? "No" : "Yes");
 		debugger->printf_P(PSTR("802.11b:              '%s'\n"), network.use11b ? "Yes" : "No");
 		debugger->println(F(""));
 		delay(10);

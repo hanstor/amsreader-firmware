@@ -105,6 +105,7 @@ void test_already_open_access_point_can_still_save_other_fields(void) {
     TEST_ASSERT_EQUAL_STRING("renamed", stored.hostname);
 }
 
+<<<<<<< HEAD
 static uint16_t readCpuMhz(uint16_t stored) {
     GpioConfig gpio = {};
     gpio.cpuMhz = stored;
@@ -146,6 +147,49 @@ void test_cpu_clock_is_kept_when_only_pins_are_cleared(void) {
 // A GPIO config must not reach into the price config stored after it
 void test_gpio_config_fits_its_area(void) {
     TEST_ASSERT_LESS_OR_EQUAL(CONFIG_PRICE_START, CONFIG_GPIO_START + sizeof(GpioConfig));
+=======
+static uint8_t readSsdp(uint8_t stored) {
+    NetworkConfig network = makeNetworkConfig(true);
+    network.ssdp = stored;
+    AmsConfiguration configuration = loadConfigurationWith(network);
+    NetworkConfig read;
+    configuration.getNetworkConfig(read);
+    return read.ssdp;
+}
+
+// Bytes left by an older layout must not turn SSDP off
+void test_ssdp_is_enabled_for_an_existing_config(void) {
+    TEST_ASSERT_EQUAL_UINT8(SSDP_ENABLED, readSsdp(0));
+    TEST_ASSERT_EQUAL_UINT8(SSDP_ENABLED, readSsdp(1));
+    TEST_ASSERT_EQUAL_UINT8(SSDP_ENABLED, readSsdp(0xFF));
+    TEST_ASSERT_EQUAL_UINT8(SSDP_DISABLED, readSsdp(SSDP_DISABLED));
+}
+
+void test_ssdp_is_enabled_by_default(void) {
+    AmsConfiguration configuration;
+    NetworkConfig network;
+    memset(&network, 0xA5, sizeof(network));
+    configuration.clearNetworkConfig(network);
+    TEST_ASSERT_EQUAL_UINT8(SSDP_ENABLED, network.ssdp);
+}
+
+void test_ssdp_change_is_stored_and_marks_network_changed(void) {
+    NetworkConfig network = makeNetworkConfig(true);
+    AmsConfiguration configuration = loadConfigurationWith(network);
+    configuration.getNetworkConfig(network);
+    TEST_ASSERT_FALSE(configuration.setNetworkConfig(network));
+    network.ssdp = SSDP_DISABLED;
+    TEST_ASSERT_TRUE(configuration.setNetworkConfig(network));
+
+    NetworkConfig stored;
+    configuration.getNetworkConfig(stored);
+    TEST_ASSERT_EQUAL_UINT8(SSDP_DISABLED, stored.ssdp);
+}
+
+// A network config must not reach into the meter config stored after it
+void test_network_config_fits_its_area(void) {
+    TEST_ASSERT_LESS_OR_EQUAL(CONFIG_METER_START, CONFIG_NETWORK_START + sizeof(NetworkConfig));
+>>>>>>> 958dfd71 (Add a setting to turn off SSDP)
 }
 
 int main(void) {
@@ -156,9 +200,16 @@ int main(void) {
     RUN_TEST(test_access_point_without_psk_is_not_stored);
     RUN_TEST(test_access_point_with_psk_is_stored);
     RUN_TEST(test_already_open_access_point_can_still_save_other_fields);
+<<<<<<< HEAD
     RUN_TEST(test_cpu_clock_is_high_unless_low_is_stored);
     RUN_TEST(test_cpu_clock_is_high_by_default);
     RUN_TEST(test_cpu_clock_is_kept_when_only_pins_are_cleared);
     RUN_TEST(test_gpio_config_fits_its_area);
+=======
+    RUN_TEST(test_ssdp_is_enabled_for_an_existing_config);
+    RUN_TEST(test_ssdp_is_enabled_by_default);
+    RUN_TEST(test_ssdp_change_is_stored_and_marks_network_changed);
+    RUN_TEST(test_network_config_fits_its_area);
+>>>>>>> 958dfd71 (Add a setting to turn off SSDP)
     return UNITY_END();
 }

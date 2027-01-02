@@ -637,6 +637,9 @@
             <div class="my-1">
                 <label><input name="nd" value="true" bind:checked={configuration.n.d} type="checkbox" class="rounded mb-1"/> {translations.conf?.network?.tick_mdns ?? "mDNS"}</label>
             </div>
+            <div class="my-1">
+                <label><input name="nu" value="true" bind:checked={configuration.n.u} type="checkbox" class="rounded mb-1"/> {translations.conf?.network?.tick_ssdp ?? "SSDP"}</label>
+            </div>
             <input type="hidden" name="ntp" value="true"/>
             <div class="my-1">
                 {translations.conf?.network?.ntp ?? "NTP"}<br/>

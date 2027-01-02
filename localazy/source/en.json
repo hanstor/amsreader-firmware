@@ -178,6 +178,7 @@
       "ntp": "NTP",
       "static": "Static",
       "tick_mdns": "enable mDNS",
+      "tick_ssdp": "enable SSDP",
       "title": "Network"
     },
     "price": {

@@ -2134,7 +2134,7 @@ void postConnect() {
 					"</icon>");
 	#endif
 	SSDP.setInterval(300);
-	SSDP.begin();
+	if(network.ssdp != SSDP_DISABLED) SSDP.begin();
 }
 
 
@@ -2343,6 +2343,9 @@ void configFileParse() {
 		} else if(strncmp_P(buf, PSTR("mdns "), 5) == 0) {
 			if(!lNetwork) { config.getNetworkConfig(network); lNetwork = true; };
 			network.mdns = String(buf+5).toInt() == 1;;
+		} else if(strncmp_P(buf, PSTR("ssdp "), 5) == 0) {
+			if(!lNetwork) { config.getNetworkConfig(network); lNetwork = true; };
+			network.ssdp = String(buf+5).toInt() == 1 ? SSDP_ENABLED : SSDP_DISABLED;
 		} else if(strncmp_P(buf, PSTR("mqttHost "), 9) == 0) {
 			if(!lMqtt) { config.getMqttConfig(mqtt); lMqtt = true; };
 			strlcpy(mqtt.host, buf+9, sizeof(mqtt.host));

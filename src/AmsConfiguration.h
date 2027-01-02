@@ -98,6 +98,11 @@ struct SystemConfig {
 	uint8_t firmwareChannel;
 }; // 9
 
+// This byte was unused in version 104 and holds whatever an older layout left
+// there, often 0 or 1. Anything but SSDP_DISABLED therefore means enabled.
+#define SSDP_ENABLED 1
+#define SSDP_DISABLED 0xA5
+
 struct NetworkConfig {
 	char ssid[32];
 	char psk[64];
@@ -113,7 +118,8 @@ struct NetworkConfig {
 	uint8_t use11b;
 	bool ipv6;
 	uint8_t mode;
-}; // 214
+	uint8_t ssdp; // SSDP_ENABLED or SSDP_DISABLED, appended
+}; // 215
 
 struct MqttConfig {
 	char host[128];

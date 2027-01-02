@@ -762,6 +762,9 @@ void JsonMqttHandler::handleConfigMessage(JsonObject& configObj) {
         if(networkObj.containsKey(F("x"))) {
             newConfig.ipv6 = networkObj[F("x")];
         }
+        if(networkObj.containsKey(F("u"))) {
+            newConfig.ssdp = networkObj[F("u")].as<bool>() ? SSDP_ENABLED : SSDP_DISABLED;
+        }
         config->setNetworkConfig(newConfig);
 
         NtpConfig ntpConfig;
