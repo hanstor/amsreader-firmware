@@ -220,7 +220,7 @@
       "t": "Peaks",
       "title": "User interface",
       "v": "Voltage",
-      "x": "Spot price in price plot (Norway only)"
+      "x": "SpotPlot (NO only)"
     }
   },
   "consent": {
