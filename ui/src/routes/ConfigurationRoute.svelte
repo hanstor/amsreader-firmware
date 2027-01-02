@@ -890,7 +890,7 @@
                     <UiFeatureToggle cfg={configuration.u} item={el} {translations} />
                 {/each}
                 <div class="w-1/2">
-                    {translations.conf?.ui?.x ?? "Spot price in price plot"}<br/>
+                    {translations.conf?.ui?.x ?? "Spot price in price plot (Norway only)"}<br/>
                     <select name="ux" bind:value={configuration.u.x} class="in-s">
                         <option value={0}>{translations.conf?.ui?.disabled ?? "Disabled"}</option>
                         <option value={1}>{translations.conf?.ui?.enabled ?? "Enabled"}</option>
